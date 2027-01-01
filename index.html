@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SAIMAI TOWN · OFFICIAL ROLEPLAY</title>
+  <title>HYPER TOWN · OFFICIAL ROLEPLAY</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -107,9 +107,9 @@
     <div class="max-w-6xl mx-auto h-full px-4 flex items-center justify-between gap-3">
       <button onclick="navigate('/')" class="flex items-center gap-2.5 text-left group">
         <span class="w-9 h-9 rounded-full bg-gradient-to-tr from-purple-600 to-pink-500 p-[1.5px] shadow-lg shadow-purple-900/50">
-          <span class="w-full h-full rounded-full bg-[#12091f] flex items-center justify-center text-xs font-extrabold text-purple-200">SM</span>
+          <span class="w-full h-full rounded-full bg-[#12091f] flex items-center justify-center text-xs font-extrabold text-purple-200">HT</span>
         </span>
-        <span class="font-extrabold tracking-wider text-sm sm:text-base text-white group-hover:text-purple-200 transition">SAIMAI TOWN</span>
+        <span class="font-extrabold tracking-wider text-sm sm:text-base text-white group-hover:text-purple-200 transition">HYPER TOWN</span>
       </button>
 
       <div class="flex items-center gap-1.5 sm:gap-2">
@@ -129,8 +129,8 @@
     <div>
       <div class="flex items-center justify-between pb-4 border-b border-white/10">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-full bg-purple-600/30 border border-purple-400/40 flex items-center justify-center text-xs font-bold">SM</span>
-          <span class="font-bold text-sm tracking-wide">SAIMAI TOWN</span>
+          <span class="w-7 h-7 rounded-full bg-purple-600/30 border border-purple-400/40 flex items-center justify-center text-xs font-bold">HT</span>
+          <span class="font-bold text-sm tracking-wide">HYPER TOWN</span>
         </div>
         <button onclick="toggleDrawer(false)" class="p-1.5 rounded-lg hover:bg-white/10 text-gray-300">✕</button>
       </div>
@@ -164,7 +164,7 @@
         <div class="flex items-center gap-3 mb-3">
           <div class="w-12 h-12 rounded-2xl bg-purple-950/60 border border-purple-400/30 flex items-center justify-center text-2xl float-mascot">🦄</div>
           <div>
-            <div class="font-extrabold tracking-wide text-white">SAIMAI <span class="text-purple-300 font-medium">TOWN</span></div>
+            <div class="font-extrabold tracking-wide text-white">HYPER <span class="text-purple-300 font-medium">TOWN</span></div>
             <div class="text-xs text-purple-300/80">Official Roleplay Community</div>
           </div>
         </div>
@@ -179,8 +179,8 @@
       <div>
         <h4 class="text-xs font-bold uppercase tracking-wider text-purple-300 mb-3">กฎหมายและข้อมูลเมือง</h4>
         <ul class="space-y-2 text-sm text-gray-400">
-          <li><button onclick="navigate('/rules/saimai')" class="hover:text-white">SAIMAI RULES (กฎเมืองทั่วไป)</button></li>
-          <li><button onclick="navigate('/rules/saimai')" class="hover:text-white">COUNCIL RULES (กฎสภาและศาล)</button></li>
+          <li><button onclick="navigate('/rules/hyper')" class="hover:text-white">HYPER RULES (กฎเมืองทั่วไป)</button></li>
+          <li><button onclick="navigate('/rules/hyper')" class="hover:text-white">COUNCIL RULES (กฎสภาและศาล)</button></li>
           <li><button onclick="navigate('/rules/police')" class="hover:text-white">POLICE RULES (กฎตำรวจ สน.)</button></li>
           <li><button onclick="navigate('/rules/medical')" class="hover:text-white">MEDICAL RULES (กฎแพทย์ EMS)</button></li>
           <li><button onclick="navigate('/rules/activity')" class="hover:text-white">ACTIVITY RULES (กฎกิจกรรม)</button></li>
@@ -200,14 +200,14 @@
         <h4 class="text-xs font-bold uppercase tracking-wider text-purple-300 mb-3">ศูนย์สนับสนุน</h4>
         <ul class="space-y-2 text-sm text-gray-400">
           <li><button onclick="navigate('/help')" class="hover:text-white">ศูนย์ช่วยเหลือ & FAQ</button></li>
-          <li><button onclick="navigate('/shop')" class="hover:text-white">ร้านค้า SAIMAI SHOP</button></li>
+          <li><button onclick="navigate('/shop')" class="hover:text-white">ร้านค้า HYPER SHOP</button></li>
           <li><button onclick="navigate('/apply')" class="hover:text-white">บัตรพลเมือง & Verify</button></li>
         </ul>
       </div>
     </div>
     <div class="border-t border-white/10">
       <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-2">
-        <span>© 2027 SAIMAI TOWN. All rights reserved.</span>
+        <span>© 2027 HYPER TOWN. All rights reserved.</span>
         <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>v2.4.0 Production</span>
       </div>
     </div>
@@ -220,8 +220,8 @@
     const DATA = {
       heroPhrases: ['มิตรภาพอบอุ่น', 'กติกาชัดเจน ยุติธรรม', 'เสียงสมจริง 3D Voice'],
       rules: {
-        saimai: {
-          title: 'กฎเมืองทั่วไป', badge: 'หมวดใหญ่ที่ 1 · SAIMAI RULES',
+        hyper: {
+          title: 'กฎเมืองทั่วไป', badge: 'หมวดใหญ่ที่ 1 · HYPER RULES',
           desc: 'กฎเมืองทั่วไป & กติกาการเล่น Roleplay · 9 หัวข้อ · ผู้เล่น · ประชาชนทั่วไป',
           items: [
             ['01 กฎเรื่องคำหยาบและการบูลลี่', 'Toxic 0 Harassment Rules · 6 หัวข้อย่อย', 'ห้ามด่าทอ เหยียดเพศ เชื้อชาติ หรือสร้างความเดือดร้อนรำคาญในทุกช่องทาง รวมถึงการบูลลี่ซ้ำซาก'],
@@ -237,7 +237,7 @@
         },
         police: {
           title: 'กฎตำรวจ สน.', badge: 'หมวดใหญ่ที่ 3 · POLICE RULES',
-          desc: 'บังคับใช้กฎหมายและระเบียบการปฏิบัติของเจ้าหน้าที่ สน. [SAIMAI TOWN]',
+          desc: 'บังคับใช้กฎหมายและระเบียบการปฏิบัติของเจ้าหน้าที่ สน. [HYPER TOWN]',
           fines: [
             ['01', 'พื้นที่สุ่มเสี่ยง', 'สาธารณะ', '5,000 IC', '5 นาที / คุก'],
             ['02', 'หมิ่นเจ้าพนักงาน', 'สาธารณะ', '10,000 IC', '10 นาที'],
@@ -262,12 +262,12 @@
         },
         medical: {
           title: 'กฎแพทย์ EMS', badge: 'หมวดใหญ่ที่ 4 · MEDICAL RULES',
-          desc: 'จรรยาบรรณ อัตราค่ารักษา และระเบียบการปฏิบัติของหน่วยแพทย์ [SAIMAI-MD]',
+          desc: 'จรรยาบรรณ อัตราค่ารักษา และระเบียบการปฏิบัติของหน่วยแพทย์ [HYPER-MD]',
           items: [
             ['01 จรรยาบรรณแพทย์ที่ต้องยึดถือตลอดเวลาร่วมสวมใส่', 'Medical Ethics · 8 ข้อ', 'รักษาผู้ป่วยอย่างเท่าเทียม ปฏิบัติตามลำดับความรุนแรง'],
             ['02 ขอบเขตพื้นที่และทางติดสินของแพทย์', 'Jurisdiction', 'พื้นที่ปลอดภัยของโรงพยาบาลและการรับส่งผู้บาดเจ็บ'],
             ['03 กติกาการเรียกและการรักษากระจก', 'Dispatch & Treatment', 'อัตราค่ารักษาพื้นฐาน 2,000 IC และระบบบิล รพ. 24 ชม.'],
-            ['08 อัตราค่ารักษาพยาบาล & เครื่องคิดเงินบิล รพ. [SAIMAI-MD]', 'Billing Tool', 'คำนวณค่าบริการและคัดลอกบิลส่งในเกมได้ทันที']
+            ['08 อัตราค่ารักษาพยาบาล & เครื่องคิดเงินบิล รพ. [HYPER-MD]', 'Billing Tool', 'คำนวณค่าบริการและคัดลอกบิลส่งในเกมได้ทันที']
           ]
         },
         activity: {
@@ -285,15 +285,15 @@
         { name: 'Y2K SET', cat: 'เซ็ตไอเทม', rarity: 'อีปิก', pts: 459, tag: 'Pastel Edition' }
       ],
       news: [
-        { date: '27 พ.ค. 2569', tag: 'เปิดรับสมัคร', title: 'เปิดรับสมัคร Whitelist รอบใหม่ — ต้อนรับพลเมืองสู่เมืองสายไหม SAIMAI TOWN!', body: 'ปรับปรุงระบบตรวจจับและอัปเดตเอกสารกฎหมายใหม่ รองรับผู้เล่นสูงสุด 256 คน' }
+        { date: '27 พ.ค. 2569', tag: 'เปิดรับสมัคร', title: 'เปิดรับสมัคร Whitelist รอบใหม่ — ต้อนรับพลเมืองสู่เมือง HYPER TOWN!', body: 'ปรับปรุงระบบตรวจจับและอัปเดตเอกสารกฎหมายใหม่ รองรับผู้เล่นสูงสุด 256 คน' }
       ],
       cases: [
-        { id: 'SMT-J-2601', date: '22 พ.ค. 2569', tags: ['RP-003', 'OEN-001'], desc: 'สถานะ ดำเนินการพิจารณาพยานและตรวจสอบ Combat Logging (CL) ระหว่างควบคุมตัว' },
-        { id: 'SMT-J-2590', date: '22 พ.ค. 2569', tags: ['ZONE-001'], desc: 'คดีพิพาทพื้นที่ Green Zone บริเวณหน้าโรงพยาบาลสายไหม' },
-        { id: 'SMT-J-2584', date: '22 พ.ค. 2569', tags: ['EMS-001', 'CIV-001'], desc: 'คำสั่งชำระค่าเสียหายจากแพทย์และข้อตกลงคู่กรณี' }
+        { id: 'HPT-J-2601', date: '22 พ.ค. 2569', tags: ['RP-003', 'OEN-001'], desc: 'สถานะ ดำเนินการพิจารณาพยานและตรวจสอบ Combat Logging (CL) ระหว่างควบคุมตัว' },
+        { id: 'HPT-J-2590', date: '22 พ.ค. 2569', tags: ['ZONE-001'], desc: 'คดีพิพาทพื้นที่ Green Zone บริเวณหน้าโรงพยาบาล HYPER TOWN' },
+        { id: 'HPT-J-2584', date: '22 พ.ค. 2569', tags: ['EMS-001', 'CIV-001'], desc: 'คำสั่งชำระค่าเสียหายจากแพทย์และข้อตกลงคู่กรณี' }
       ],
       faqs: [
-        ['ยืนยันตัวตนไม่ผ่าน ต้องทำอย่างไร?', 'ตรวจสอบว่า Username Roblox อยู่ในกลุ่ม SAIMAI TEAM และเชื่อมต่อบัญชี Discord ถูกต้อง จากนั้นกดรับ Whitelist อีกครั้ง'],
+        ['ยืนยันตัวตนไม่ผ่าน ต้องทำอย่างไร?', 'ตรวจสอบว่า Username Roblox อยู่ในกลุ่ม HYPER TEAM และเชื่อมต่อบัญชี Discord ถูกต้อง จากนั้นกดรับ Whitelist อีกครั้ง'],
         ['ได้ Whitelist แล้ว แต่ยศยังไม่ขึ้นใน Discord?', 'รอระบบซิงก์ประมาณ 5–10 วินาที หรือกดปุ่มรีเฟรชบัตรพลเมืองในหน้า /apply'],
         ['ผ่าน Whitelist แล้ว สมัครต่อได้ไหม?', 'ได้ สามารถตรวจสอบ Resident ID และเข้าสู่ขั้นตอนเชื่อม Discord เพื่อยืนยันตัวตนได้ทันที']
       ]
@@ -301,7 +301,7 @@
 
     const navItems = [
       { path: '/', label: 'หน้าแรก' },
-      { path: '/rules/saimai', label: 'กฎเมือง' },
+      { path: '/rules/hyper', label: 'กฎเมือง' },
       { path: '/apply', label: 'สมัคร Whitelist' },
       { path: '/shop', label: 'ร้านค้า' },
       { path: '/news', label: 'ข่าวสาร' },
@@ -403,18 +403,18 @@
         <section class="py-10 sm:py-16 text-center">
           <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/60 border border-purple-400/30 text-xs tracking-widest uppercase text-purple-200 mb-6">
             <span class="w-2 h-2 rounded-full bg-pink-400 animate-ping"></span>
-            SAIMAI TOWN · OFFICIAL ROLEPLAY
+            HYPER TOWN · OFFICIAL ROLEPLAY
           </div>
           <h1 class="text-5xl sm:text-8xl font-black tracking-[0.18em] leading-none mb-5">
-            <span class="block text-white">SAIMAI</span>
+            <span class="block text-white">HYPER</span>
             <span class="block hero-outline mt-1">TOWN.</span>
           </h1>
           <p class="text-base sm:text-lg text-gray-300 mb-8">
-            ยินดีต้อนรับสู่ SAIMAI TOWN — <span id="hero-type" class="text-pink-300 font-semibold">มิตรภาพอบอุ่น</span>
+            ยินดีต้อนรับสู่ HYPER TOWN — <span id="hero-type" class="text-pink-300 font-semibold">มิตรภาพอบอุ่น</span>
           </p>
           <div class="flex flex-wrap justify-center gap-3 mb-6">
             <button onclick="navigate('/apply')" class="px-7 py-3.5 rounded-full bg-white text-[#090510] font-bold text-sm hover:bg-purple-100 transition shadow-lg">สมัคร Whitelist →</button>
-            <button onclick="navigate('/rules/saimai')" class="px-7 py-3.5 rounded-full glass text-white font-semibold text-sm">อ่านกฎเมือง</button>
+            <button onclick="navigate('/rules/hyper')" class="px-7 py-3.5 rounded-full glass text-white font-semibold text-sm">อ่านกฎเมือง</button>
             <button onclick="toast('เปิด Discord ทางการ (ตัวอย่าง)')" class="px-7 py-3.5 rounded-full bg-white/5 border border-white/15 text-gray-200 text-sm hover:bg-white/10 transition">Discord ทางการ ↗</button>
           </div>
           <p class="text-xs text-gray-500">ขยับเมาส์ให้แสงหันตาม · คลิกเพื่อส่งคลื่นแสง</p>
@@ -426,11 +426,11 @@
           <p class="text-sm text-gray-400 mb-6">อ่านง่าย ค้นหาได้ทุกข้อ แชร์ลิงก์ไปยังหัวข้อที่ต้องการได้ทันที</p>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             ${[
-              ['09 หัวข้อ', 'SAIMAI RULES', 'กฎเมืองทั่วไป', 'กฎคำหยาบ Toxic, กฎเมืองทั่วไป 41 ข้อ, ความผิดร้ายแรง, การตั้งชื่อ, ผู้เล่นใหม่ 7 วัน', 'น้องสายไหม', '/rules/saimai'],
-              ['10 หัวข้อ', 'COUNCIL RULES', 'กฎสภาและศาล', 'กฎระเบียบสภา ศาลเมือง สตอรี่ Protect, Blacklist และการลงทะเบียนแก๊ง/ชุด', 'ท่านสภาตัวน้อย', '/rules/saimai'],
-              ['10 หัวข้อ', 'POLICE RULES', 'กฎตำรวจ สน.', 'กฎตำรวจ สน. การไล่ล่า 10 วินาที, ไซเรน, เคอร์ฟิว และตารางค่าปรับ 13 ข้อ', 'ผู้หมวดสายไหม', '/rules/police'],
-              ['09 หัวข้อ', 'MEDICAL RULES', 'กฎแพทย์ EMS', 'กฎแพทย์ SAIMAI-MD อัตราค่ารักษา 2,000 IC และระบบคิดเงินบิล รพ. 24 ชม.', 'คุณหมอใจดี', '/rules/medical'],
-              ['08 หัวข้อ', 'ACTIVITY RULES', 'กฎกิจกรรม', 'กฎกิจกรรม 19 ข้อ, กฎเหล็กห้ามพันธมิตร และกติกา Airdrop', 'น้องกิจกรรมสายไหม', '/rules/activity']
+              ['09 หัวข้อ', 'HYPER RULES', 'กฎเมืองทั่วไป', 'กฎคำหยาบ Toxic, กฎเมืองทั่วไป 41 ข้อ, ความผิดร้ายแรง, การตั้งชื่อ, ผู้เล่นใหม่ 7 วัน', 'น้องไฮเปอร์', '/rules/hyper'],
+              ['10 หัวข้อ', 'COUNCIL RULES', 'กฎสภาและศาล', 'กฎระเบียบสภา ศาลเมือง สตอรี่ Protect, Blacklist และการลงทะเบียนแก๊ง/ชุด', 'ท่านสภาตัวน้อย', '/rules/hyper'],
+              ['10 หัวข้อ', 'POLICE RULES', 'กฎตำรวจ สน.', 'กฎตำรวจ สน. การไล่ล่า 10 วินาที, ไซเรน, เคอร์ฟิว และตารางค่าปรับ 13 ข้อ', 'ผู้หมวดไฮเปอร์', '/rules/police'],
+              ['09 หัวข้อ', 'MEDICAL RULES', 'กฎแพทย์ EMS', 'กฎแพทย์ HYPER-MD อัตราค่ารักษา 2,000 IC และระบบคิดเงินบิล รพ. 24 ชม.', 'คุณหมอใจดี', '/rules/medical'],
+              ['08 หัวข้อ', 'ACTIVITY RULES', 'กฎกิจกรรม', 'กฎกิจกรรม 19 ข้อ, กฎเหล็กห้ามพันธมิตร และกติกา Airdrop', 'น้องกิจกรรมไฮเปอร์', '/rules/activity']
             ].map(c => `
               <button onclick="navigate('${c[6]}')" class="glass rounded-2xl p-5 text-left flex flex-col justify-between">
                 <div>
@@ -473,15 +473,15 @@
         </section>
 
         <section class="py-10">
-          <p class="text-xs font-semibold tracking-widest uppercase text-purple-400 mb-1">03 — ทำไมต้องสายไหม</p>
-          <h2 class="text-3xl font-bold mb-6">เสน่ห์ความสนุกในโลก SAIMAI TOWN</h2>
+          <p class="text-xs font-semibold tracking-widest uppercase text-purple-400 mb-1">03 — ทำไมต้องไฮเปอร์</p>
+          <h2 class="text-3xl font-bold mb-6">เสน่ห์ความสนุกในโลก HYPER TOWN</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             ${[
-              ['MOBILE & PC','SAIMAI TOWN เต็มระบบ','รองรับมือถือทั้ง Android และ iOS ลื่นไหล เสถียร ไม่กระตุก'],
+              ['MOBILE & PC','HYPER TOWN เต็มระบบ','รองรับมือถือทั้ง Android และ iOS ลื่นไหล เสถียร ไม่กระตุก'],
               ['CUSTOM FASHION','คอสตูม & รถแต่งสุดคิ้วท์','แฟชั่นชุดน่ารักและรถแต่งเฉดสีพาสเทลสวยละมุน'],
               ['NO TOXICITY','สังคมน่ารัก อบอุ่น เป็นมิตร','คอมมูนิตี้สายหวาน สุภาพ ปราศจาก Toxic'],
               ['CAREER ROLEPLAY','อาชีพ & บทบาทหลากหลาย','หมอ ตำรวจ ช่างซ่อมรถ สายธุรกิจ และกิจกรรมมากมาย'],
-              ['CITY FESTIVAL','อีเวนต์ & กิจกรรมแจกของ','งานวัดสายไหม มินิเกมชิงรางวัล และแฟชั่นโชว์'],
+              ['CITY FESTIVAL','อีเวนต์ & กิจกรรมแจกของ','งานวัดไฮเปอร์ มินิเกมชิงรางวัล และแฟชั่นโชว์'],
               ['SPATIAL AUDIO','ระบบเสียงสมจริง 3D Voice','พูดคุยสื่อสารในเกมได้ยินเสียงตามระยะทาง']
             ].map(f => `
               <div class="glass rounded-2xl p-5">
@@ -503,7 +503,7 @@
             </button>
             <button onclick="navigate('/rules/medical')" class="glass rounded-2xl p-6 text-left">
               <h3 class="text-lg font-bold text-white mb-1">เครื่องคิดเงินบิล รพ.</h3>
-              <p class="text-xs text-gray-400">เลือกโซน เพิ่มบริการเสริม แล้วคัดลอกบิล [SAIMAI-MD] ไปส่งในเกมได้ทันที</p>
+              <p class="text-xs text-gray-400">เลือกโซน เพิ่มบริการเสริม แล้วคัดลอกบิล [HYPER-MD] ไปส่งในเกมได้ทันที</p>
             </button>
           </div>
         </section>
@@ -511,8 +511,8 @@
         <section class="py-6">
           <div class="glass rounded-3xl p-8 text-center bg-gradient-to-br from-purple-900/25 via-[#130920] to-pink-900/20">
             <div class="text-4xl mb-3 float-mascot inline-block">🦄</div>
-            <p class="text-xs text-purple-300 mb-3">น้องสายไหม · ทูตประชาสัมพันธ์เมืองสายไหม</p>
-            <blockquote class="text-xl sm:text-2xl font-bold text-white max-w-2xl mx-auto mb-6">“ยินดีต้อนรับสู่เมืองสายไหม! เล่นโรลเพลย์ให้สนุก สร้างสตอรี่ดีๆ เคารพเพื่อนร่วมเมือง และยึดมั่นในกติกานะคะ~”</blockquote>
+            <p class="text-xs text-purple-300 mb-3">น้องไฮเปอร์ · ทูตประชาสัมพันธ์เมือง HYPER TOWN</p>
+            <blockquote class="text-xl sm:text-2xl font-bold text-white max-w-2xl mx-auto mb-6">“ยินดีต้อนรับสู่ HYPER TOWN! เล่นโรลเพลย์ให้สนุก สร้างสตอรี่ดีๆ เคารพเพื่อนร่วมเมือง และยึดมั่นในกติกานะคะ~”</blockquote>
             <button onclick="navigate('/apply')" class="px-7 py-3 rounded-full bg-white text-[#090510] font-bold text-sm hover:bg-purple-100 transition">สมัคร Whitelist</button>
           </div>
         </section>
@@ -520,13 +520,13 @@
     }
 
     function viewRules(key) {
-      const r = DATA.rules[key] || DATA.rules.saimai;
+      const r = DATA.rules[key] || DATA.rules.hyper;
       const cats = ['ทั้งหมด', 'สาธารณะ', 'อาชญากรรม', 'การฟอก', 'พื้นที่สาธารณะ'];
       const finesHtml = r.fines ? `
         <div class="glass rounded-2xl p-5 mb-6">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
-              <div class="text-xs text-purple-300 font-semibold">01 บัญชีโทษและค่าปรับข้อหาอาชญากรรม [SAIMAI TOWN]</div>
+              <div class="text-xs text-purple-300 font-semibold">01 บัญชีโทษและค่าปรับข้อหาอาชญากรรม [HYPER TOWN]</div>
               <h3 class="text-xl font-bold text-white">ตารางค่าปรับตำรวจ (13 ฐานความผิด)</h3>
             </div>
             <div class="flex flex-wrap gap-1.5">
@@ -555,7 +555,7 @@
 
       return `
         <div class="flex flex-wrap gap-2 mb-6 text-xs">
-          ${[['saimai','SAIMAI'],['police','POLICE'],['medical','MEDICAL'],['activity','ACTIVITY']].map(t => `
+          ${[['hyper','HYPER'],['police','POLICE'],['medical','MEDICAL'],['activity','ACTIVITY']].map(t => `
             <button onclick="navigate('/rules/${t[0]}')" class="px-3.5 py-2 rounded-full ${key===t[0]?'bg-purple-600 text-white font-semibold':'glass text-gray-300'}">${t[1]}</button>
           `).join('')}
         </div>
@@ -595,7 +595,7 @@
 
           <div id="cf-box" class="glass rounded-2xl p-5 mb-6 flex items-center justify-between gap-4">
             <div>
-              <div class="font-bold text-sm text-white">saimai.work · ตรวจสอบความปลอดภัย</div>
+              <div class="font-bold text-sm text-white">hyper.town · ตรวจสอบความปลอดภัย</div>
               <div class="text-xs text-gray-400">จำลองสถานะ Cloudflare Turnstile สำเร็จแล้ว</div>
             </div>
             <button onclick="toast('ตรวจสอบความปลอดภัยเรียบร้อย')" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-semibold">✓ Verified</button>
@@ -604,8 +604,8 @@
           <div id="tilt-card" onmousemove="tiltCard(event)" onmouseleave="resetCard()" class="id-card rounded-3xl p-6 sm:p-7 shadow-2xl mb-6">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/15">
               <div>
-                <div class="text-[11px] tracking-widest text-purple-200 uppercase">บัตรประจำตัวพลเมือง · SAIMAI TOWN CITIZEN IDENTIFICATION CARD</div>
-                <div class="text-2xl font-black tracking-wider text-white mt-0.5">SMT-212817</div>
+                <div class="text-[11px] tracking-widest text-purple-200 uppercase">บัตรประจำตัวพลเมือง · HYPER TOWN CITIZEN IDENTIFICATION CARD</div>
+                <div class="text-2xl font-black tracking-wider text-white mt-0.5">HPT-212817</div>
               </div>
               <span class="px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 text-xs font-bold">✓ VERIFIED</span>
             </div>
@@ -632,7 +632,7 @@
             <div class="flex flex-wrap gap-3">
               <button onclick="toast('ซิงก์ Whitelist สำเร็จ (ตัวอย่าง)')" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-sm font-semibold">↻ รับ Whitelist อีกครั้ง</button>
               <button onclick="navigate('/guide')" class="px-5 py-2.5 rounded-xl glass text-sm">วิธีเข้าเล่นเมือง →</button>
-              <button onclick="navigate('/rules/saimai')" class="px-5 py-2.5 rounded-xl glass text-sm">อ่านกฎเมือง</button>
+              <button onclick="navigate('/rules/hyper')" class="px-5 py-2.5 rounded-xl glass text-sm">อ่านกฎเมือง</button>
             </div>
           </div>
         </div>
@@ -649,7 +649,7 @@
       );
       return `
         <div class="mb-6">
-          <div class="text-xs font-bold tracking-widest text-purple-300 uppercase">SAIMAI SHOP</div>
+          <div class="text-xs font-bold tracking-widest text-purple-300 uppercase">HYPER SHOP</div>
           <h1 class="text-3xl font-black text-white">ร้านค้า</h1>
         </div>
         <div class="glass rounded-2xl p-4 mb-6 flex flex-wrap gap-3 items-center justify-between">
