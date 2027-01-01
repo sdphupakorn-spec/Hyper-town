@@ -1,507 +1,130 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HYPER TOWN — Official Portal</title>
-  <style>
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: #140509;
-      color: #fff5f6;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
-    }
-    a { color: inherit; text-decoration: none; }
-    button, input { font-family: inherit; }
-
-    .topbar {
-      background: #22080f;
-      border-bottom: 1px solid #741e2e;
-      padding: 12px 16px;
-    }
-    .topbar-inner {
-      max-width: 1020px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .brand {
-      font-weight: 900;
-      letter-spacing: 0.14em;
-      color: #ff94a4;
-      font-size: 16px;
-    }
-    .nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1px solid #96293d;
-      background: #310c15;
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn.primary {
-      background: #dc2626;
-      border-color: #fca5a5;
-    }
-
-    .wrap {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 20px 16px 72px;
-    }
-    .hero {
-      padding: 36px 20px;
-      border-radius: 18px;
-      border: 1px solid #96293d;
-      background: #2a0a12;
-      text-align: center;
-    }
-    .hero h1 {
-      margin: 0;
-      font-size: clamp(32px, 8vw, 64px);
-      letter-spacing: 0.1em;
-      line-height: 1.05;
-    }
-    .hero p {
-      max-width: 580px;
-      margin: 12px auto 18px;
-      color: #ebd0d5;
-      font-size: 14px;
-    }
-    .row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    section {
-      margin-top: 22px;
-      padding: 20px;
-      border-radius: 18px;
-      border: 1px solid #6b1b2a;
-      background: #20080e;
-    }
-    .tag {
-      font-size: 12px;
-      font-weight: 800;
-      color: #ff94a4;
-      letter-spacing: 0.08em;
-    }
-    h2 { margin: 4px 0 12px; font-size: 22px; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-    .card {
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px solid #5d1724;
-      background: #17060a;
-    }
-    .card h3 { margin: 0 0 6px; font-size: 16px; }
-    .card p { margin: 0; font-size: 13px; color: #e2c2c8; }
-
-    details { margin-top: 8px; }
-    summary { cursor: pointer; font-size: 13px; font-weight: 700; color: #fca5a5; }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px;
-    }
-    .inline {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .inline input { flex: 1; min-width: 190px; }
-
-    input {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid #8a2436;
-      background: #0e0306;
-      color: #ffffff;
-      font-size: 14px;
-    }
-
-    .status {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid #5d1724;
-      background: #17060a;
-      color: #fca5a5;
-      font-size: 13px;
-    }
-
-    .profile {
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid #fca5a5;
-      background: #17060a;
-      display: none;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .profile.show { display: flex; }
-    .profile img {
-      width: 72px;
-      height: 72px;
-      border-radius: 999px;
-      border: 2px solid #ef4444;
-      background: #2a0a12;
-      object-fit: cover;
-    }
-
-    .list { margin-top: 10px; display: grid; gap: 8px; }
-    .item {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid #5d1724;
-      background: #17060a;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 13px;
-    }
-
-    footer {
-      max-width: 1020px;
-      margin: 24px auto 0;
-      padding: 18px 16px 48px;
-      border-top: 1px solid #5d1724;
-      color: #c29aa2;
-      font-size: 13px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAIMAI TOWN - โลกโรลเพลย์สีสันสดใส</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font (Inter & Prompt) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Prompt', 'Inter', sans-serif;
+            background: radial-gradient(circle at top, #1e0b2d 0%, #0d0414 100%);
+        }
+        .glow-purple {
+            text-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
+        }
+    </style>
 </head>
-<body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#top">HYPER TOWN</a>
-      <nav class="nav">
-        <a class="btn" href="#rules">กฎ</a>
-        <a class="btn" href="#steps">ขั้นตอน</a>
-        <a class="btn" href="#tools">เครื่องมือ</a>
-        <a class="btn" href="#roblox-verify">ยืนยันตัวตน</a>
-        <a class="btn primary" href="#apply">สมัคร</a>
-      </nav>
-    </div>
-  </header>
+<body class="text-gray-100 min-h-screen flex flex-col justify-between selection:bg-purple-600 selection:text-white">
 
-  <main class="wrap" id="top">
-    <div class="hero">
-      <h1>HYPER TOWN</h1>
-      <p>รวมทุกหน้าของเมืองในไฟล์เดียว โทนแดงเข้ม ครบทั้งกฎระเบียบ ขั้นตอน เครื่องมือ ยืนยันตัวตน Roblox และใบสมัคร</p>
-      <div class="row">
-        <a class="btn primary" href="#apply">สมัคร Whitelist</a>
-        <a class="btn" href="#roblox-verify">ยืนยัน Roblox</a>
-        <a class="btn" href="#rules">อ่านกฎ</a>
-      </div>
-    </div>
+    <!-- NAVIGATION BAR -->
+    <nav class="border-b border-purple-950/40 bg-black/40 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-5 h-16 flex items-center justify-between">
+            <!-- Logo & Brand -->
+            <div class="flex items-center gap-3 cursor-pointer">
+                <div class="w-9 h-9 rounded-full bg-purple-900/50 flex items-center justify-center border border-purple-500/30 overflow-hidden">
+                    <!-- ใส่รูปโลโก้ของคุณที่นี่ -->
+                    <span class="text-xs font-bold text-purple-300">SM</span>
+                </div>
+                <div class="flex items-baseline gap-1.5">
+                    <span class="font-bold text-white tracking-wide uppercase text-sm">SAIMAI</span>
+                    <span class="text-gray-400 font-medium text-xs uppercase">TOWN</span>
+                </div>
+            </div>
 
-    <section id="rules">
-      <div class="tag">01 — กฎระเบียบ</div>
-      <h2>กฎของเมือง</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>กฎทั่วไป</h3>
-          <p>มารยาทในเมืองและการเคารพผู้เล่น</p>
-          <details><summary>ดูรายละเอียด</summary><p>ห้าม RDM, VDM, Metagaming และ Combat Logging</p></details>
+            <!-- Right Controls -->
+            <div class="flex items-center gap-4">
+                <button aria-label="Search" class="p-2 hover:bg-white/5 rounded-full transition text-gray-400 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </button>
+                <button aria-label="Menu" class="p-2 hover:bg-white/5 rounded-full transition text-gray-400 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
         </div>
-        <div class="card">
-          <h3>กฎหน่วยงาน</h3>
-          <p>ขั้นตอนปฏิบัติงานและวิทยุสื่อสาร</p>
-          <details><summary>ดูรายละเอียด</summary><p>ปฏิบัติตามคำสั่งหัวหน้าชุดและบันทึกเหตุการณ์</p></details>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-4xl mx-auto px-5 pt-8 pb-16 w-full flex-grow">
+        <!-- Mascot / Profile Area -->
+        <div class="flex flex-col items-start gap-4 mb-6">
+            <div class="w-28 h-28 rounded-2xl bg-purple-950/30 border border-purple-500/20 p-2 flex items-center justify-center shadow-lg shadow-purple-950/20">
+                <!-- Mascot Image Placeholder -->
+                <div class="w-full h-full rounded-xl bg-gradient-to-br from-purple-400/20 to-pink-500/20 flex flex-col items-center justify-center text-center p-1">
+                    <span class="text-2xl">🦄</span>
+                    <span class="text-[10px] text-purple-300 font-semibold mt-1">SAIMAI</span>
+                </div>
+            </div>
+
+            <div>
+                <h1 class="text-2xl font-bold tracking-wide uppercase flex items-baseline gap-1.5 glow-purple">
+                    SAIMAI <span class="text-purple-400/90 font-medium text-lg">TOWN</span>
+                </h1>
+                <p class="text-sm text-gray-400 mt-2 leading-relaxed max-w-lg">
+                    โลกโรลเพลย์สีสันสดใสที่เน้นมิตรภาพ ความสนุก และกติกาที่ชัดเจน ให้ทุกคนได้สร้างเรื่องราวของตัวเอง
+                </p>
+            </div>
         </div>
-        <div class="card">
-          <h3>กฎกิจกรรม</h3>
-          <p>กติกาเข้าร่วมและรับรางวัล</p>
-          <details><summary>ดูรายละเอียด</summary><p>ลงทะเบียนก่อนเวลาและงดก่อกวนผู้จัดงาน</p></details>
+
+        <!-- Media / Video / Content Card (ส่วนพื้นที่สีดำใหญ่ในหน้าเว็บ) -->
+        <div class="w-full aspect-video md:aspect-[21/9] bg-black/60 border border-purple-950/50 rounded-2xl overflow-hidden shadow-2xl relative group">
+            <!-- ตัวอย่าง: สามารถใส่เป็นวิดีโอ YouTube embed, ภาพโปรโมตเซิร์ฟเวอร์, หรือสตรีมมิ่งได้ -->
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Saimai Town Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            
+            <!-- กรณีไม่มีวิดีโอ/ใช้เป็น Overlay ภาพ -->
+            <!--
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-gradient-to-t from-black via-black/40 to-transparent">
+                <span class="text-purple-400 text-sm font-semibold tracking-wider uppercase mb-1">Welcome to Saimai Town</span>
+                <h2 class="text-xl font-bold text-white mb-4">เข้าสู่โลกโรลเพลย์ที่คุณออกแบบได้เอง</h2>
+                <button class="px-6 py-2.5 bg-purple-600 hover:bg-purple-500 text-white font-medium text-sm rounded-xl transition shadow-lg shadow-purple-900/40">
+                    เข้าร่วม Discord
+                </button>
+            </div>
+            -->
         </div>
-      </div>
-    </section>
 
-    <section id="steps">
-      <div class="tag">02 — เริ่มต้นใช้งาน</div>
-      <h2>3 ขั้นตอนเข้าเมือง</h2>
-      <div class="grid">
-        <div class="card"><h3>01 อ่านกฎ</h3><p>เตรียมชื่อ Roblox, ชื่อ IC และ Discord</p></div>
-        <div class="card"><h3>02 ยืนยันตัวตน</h3><p>ตรวจสอบชื่อผู้ใช้ Roblox ในหมวดถัดไป</p></div>
-        <div class="card"><h3>03 ส่งใบสมัคร</h3><p>กรอกฟอร์มแล้วบันทึกเก็บไว้ในเครื่อง</p></div>
-      </div>
-    </section>
-
-    <section id="tools">
-      <div class="tag">03 — เครื่องมือ</div>
-      <h2>ตัวช่วยใช้งาน</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>คัดลอกคำสั่ง</h3>
-          <p>กดปุ่มเพื่อคัดลอกคำสั่งใช้งานไว</p>
-          <div class="row" style="justify-content:flex-start;margin-top:8px;">
-            <button type="button" class="btn" data-copy="/me ตรวจสอบข้อมูลเรียบร้อย">/me</button>
-            <button type="button" class="btn" data-copy="/do พบเอกสารยืนยันตัวตน">/do</button>
-          </div>
+        <!-- Quick Links / Server Info (ส่วนเพิ่มเติมที่มักจะมีในเว็บ FiveM) -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-6">
+            <a href="#" class="p-4 bg-white/[0.02] border border-purple-950/40 hover:border-purple-500/40 rounded-xl transition-all hover:bg-purple-950/20 text-center group">
+                <div class="text-purple-400 group-hover:scale-110 transition duration-200 text-xl mb-1">🎮</div>
+                <div class="text-xs font-medium text-gray-200">วิธีการเข้าเล่น</div>
+            </a>
+            <a href="#" class="p-4 bg-white/[0.02] border border-purple-950/40 hover:border-purple-500/40 rounded-xl transition-all hover:bg-purple-950/20 text-center group">
+                <div class="text-purple-400 group-hover:scale-110 transition duration-200 text-xl mb-1">📜</div>
+                <div class="text-xs font-medium text-gray-200">กฎและกติกา</div>
+            </a>
+            <a href="#" class="p-4 bg-white/[0.02] border border-purple-950/40 hover:border-purple-500/40 rounded-xl transition-all hover:bg-purple-950/20 text-center group">
+                <div class="text-purple-400 group-hover:scale-110 transition duration-200 text-xl mb-1">💎</div>
+                <div class="text-xs font-medium text-gray-200">สนับสนุนเซิร์ฟเวอร์</div>
+            </a>
+            <a href="#" class="p-4 bg-white/[0.02] border border-purple-950/40 hover:border-purple-500/40 rounded-xl transition-all hover:bg-purple-950/20 text-center group">
+                <div class="text-purple-400 group-hover:scale-110 transition duration-200 text-xl mb-1">💬</div>
+                <div class="text-xs font-medium text-gray-200">ดิสคอร์ด (Discord)</div>
+            </a>
         </div>
-        <div class="card">
-          <h3>คำนวณค่าปรับ</h3>
-          <div class="form-grid" style="margin-top:8px;">
-            <input type="number" id="fineBase" value="500" min="0" />
-            <input type="number" id="fineQty" value="1" min="1" />
-          </div>
-          <div class="status" id="fineOut">รวมค่าปรับ: 500</div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-purple-950/30 bg-black/30 text-gray-500 text-[11px] py-4">
+        <div class="max-w-4xl mx-auto px-5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>v2.4.0 Production</span>
+            </div>
+            <div>
+                © 2027 SAIMAI TOWN. All rights reserved.
+            </div>
         </div>
-        <div class="card">
-          <h3>ลิงก์พอร์ทัล</h3>
-          <p>คัดลอกลิงก์หน้าเว็บส่งให้เพื่อนหรือทีมงาน</p>
-          <div class="row" style="justify-content:flex-start;margin-top:8px;">
-            <button type="button" class="btn primary" id="copyLinkBtn">คัดลอกลิงก์</button>
-          </div>
-        </div>
-      </div>
-    </section>
+    </footer>
 
-    <section id="roblox-verify">
-      <div class="tag">04 — ยืนยันตัวตน</div>
-      <h2>ตรวจสอบชื่อ Roblox</h2>
-      <div class="inline">
-        <input type="text" id="rbxName" placeholder="กรอกชื่อ Roblox (เช่น Builderman)" />
-        <button type="button" class="btn primary" id="rbxBtn">ตรวจสอบ</button>
-      </div>
-      <div class="status" id="rbxStatus">ยังไม่ได้ตรวจสอบชื่อผู้ใช้</div>
-      <div class="profile" id="rbxCard">
-        <img id="rbxImg" alt="Roblox Avatar" />
-        <div>
-          <div id="rbxDisplay" style="font-weight:800;">-</div>
-          <div id="rbxSub" style="font-size:12px;color:#e2c2c8;">@username • ID: -</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="apply">
-      <div class="tag">05 — ใบสมัคร</div>
-      <h2>สมัคร HYPER TOWN</h2>
-      <form id="applyForm">
-        <div class="form-grid">
-          <input type="text" id="aRbx" required placeholder="ชื่อ Roblox" />
-          <input type="text" id="aIc" required placeholder="ชื่อ IC" />
-          <input type="number" id="aAge" required min="18" max="99" placeholder="อายุ IC" />
-          <input type="text" id="aDc" required placeholder="Discord Username" />
-        </div>
-        <div class="row" style="justify-content:flex-start;margin-top:12px;">
-          <button type="submit" class="btn primary">บันทึกใบสมัคร</button>
-          <button type="button" class="btn" id="clearBtn">ล้างทั้งหมด</button>
-        </div>
-      </form>
-      <div class="status" id="aStatus">พร้อมรับใบสมัคร</div>
-      <div class="list" id="appList"></div>
-    </section>
-  </main>
-
-  <footer>
-    <span>HYPER TOWN — Red Theme Roleplay Portal</span>
-    <span>index.html</span>
-  </footer>
-
-  <script>
-    (function () {
-      var FALLBACK_IMG =
-        "data:image/svg+xml;utf8," +
-        encodeURIComponent(
-          '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" rx="60" fill="#360f18"/><circle cx="60" cy="46" r="20" fill="#fca5a5"/><path d="M24 106c6-20 22-32 36-32s30 12 36 32" fill="#dc2626"/></svg>'
-        );
-
-      function copyText(text) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).catch(function () {});
-        }
-      }
-
-      document.querySelectorAll("[data-copy]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var t = btn.getAttribute("data-copy") || "";
-          copyText(t);
-          alert("คัดลอกแล้ว: " + t);
-        });
-      });
-
-      document.getElementById("copyLinkBtn").addEventListener("click", function () {
-        copyText(location.href);
-        alert("คัดลอกลิงก์แล้ว");
-      });
-
-      function calcFine() {
-        var b = Number(document.getElementById("fineBase").value || 0);
-        var q = Number(document.getElementById("fineQty").value || 0);
-        document.getElementById("fineOut").textContent = "รวมค่าปรับ: " + (b * q).toLocaleString();
-      }
-      document.getElementById("fineBase").addEventListener("input", calcFine);
-      document.getElementById("fineQty").addEventListener("input", calcFine);
-
-      var rbxImg = document.getElementById("rbxImg");
-      rbxImg.src = FALLBACK_IMG;
-
-      function fetchRobloxUser(name) {
-        var payload = JSON.stringify({ usernames: [name], excludeBannedUsers: false });
-        var urls = [
-          "https://users.roproxy.com/v1/usernames/users",
-          "https://users.roblox.com/v1/usernames/users",
-          "https://api.allorigins.win/raw?url=" + encodeURIComponent("https://users.roblox.com/v1/usernames/users")
-        ];
-        return urls.reduce(function (chain, url) {
-          return chain.catch(function () {
-            return fetch(url, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: payload
-            })
-              .then(function (r) { if (!r.ok) throw new Error("bad"); return r.json(); })
-              .then(function (j) {
-                var u = j && j.data && j.data[0];
-                if (!u) throw new Error("not found");
-                return u;
-              });
-          });
-        }, Promise.reject(new Error("start")));
-      }
-
-      function fetchRobloxAvatar(userId) {
-        var raw =
-          "https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=" +
-          encodeURIComponent(userId) +
-          "&size=150x150&format=Png&isCircular=false";
-        var urls = [
-          "https://thumbnails.roproxy.com/v1/users/avatar-headshot?userIds=" +
-            encodeURIComponent(userId) +
-            "&size=150x150&format=Png&isCircular=false",
-          raw,
-          "https://api.allorigins.win/raw?url=" + encodeURIComponent(raw)
-        ];
-        return urls.reduce(function (chain, url) {
-          return chain.catch(function () {
-            return fetch(url)
-              .then(function (r) { if (!r.ok) throw new Error("bad"); return r.json(); })
-              .then(function (tj) {
-                var img = tj && tj.data && tj.data[0] && tj.data[0].imageUrl;
-                if (!img) throw new Error("no img");
-                return img;
-              });
-          });
-        }, Promise.reject(new Error("fallback")));
-      }
-
-      document.getElementById("rbxBtn").addEventListener("click", function () {
-        var name = document.getElementById("rbxName").value.trim();
-        var st = document.getElementById("rbxStatus");
-        var card = document.getElementById("rbxCard");
-        if (!/^[A-Za-z0-9_]{3,20}$/.test(name)) {
-          card.classList.remove("show");
-          st.textContent = "รูปแบบชื่อไม่ถูกต้อง (A-Z, 0-9, _ ยาว 3-20 ตัว)";
-          return;
-        }
-        st.textContent = "กำลังตรวจสอบโปรไฟล์ Roblox...";
-        fetchRobloxUser(name)
-          .then(function (u) {
-            return fetchRobloxAvatar(u.id)
-              .then(function (imgUrl) {
-                rbxImg.onerror = function () { rbxImg.onerror = null; rbxImg.src = FALLBACK_IMG; };
-                rbxImg.src = imgUrl;
-                document.getElementById("rbxDisplay").textContent = u.displayName || u.name;
-                document.getElementById("rbxSub").textContent = "@" + u.name + " • ID: " + u.id;
-                card.classList.add("show");
-                st.textContent = "ดึงข้อมูลและรูปโปรไฟล์ Roblox สำเร็จ";
-              })
-              .catch(function () {
-                rbxImg.src = FALLBACK_IMG;
-                document.getElementById("rbxDisplay").textContent = u.displayName || u.name;
-                document.getElementById("rbxSub").textContent = "@" + u.name + " • ID: " + u.id + " (ใช้รูปสำรอง)";
-                card.classList.add("show");
-                st.textContent = "พบโปรไฟล์แล้ว (ดึงรูปไม่ได้ ใช้รูปสำรองแทน)";
-              });
-          })
-          .catch(function () {
-            rbxImg.src = FALLBACK_IMG;
-            document.getElementById("rbxDisplay").textContent = name;
-            document.getElementById("rbxSub").textContent = "@" + name + " • โหมดสำรอง (เช็กไม่ได้ในเครือข่ายนี้)";
-            card.classList.add("show");
-            st.textContent = "ยืนยันชื่อแล้ว (ใช้รูปสำรองแทน)";
-          });
-      });
-
-      var KEY = "hypertown_apps_clean_v1";
-      var mem = [];
-      function loadApps() {
-        try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (_) { return mem; }
-      }
-      function saveApps(arr) {
-        mem = arr.slice(0, 20);
-        try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (_) {}
-      }
-      function renderApps() {
-        var arr = loadApps();
-        document.getElementById("appList").innerHTML = arr.map(function (x, i) {
-          return '<div class="item"><span><strong>' + x.ic + '</strong> (' + x.age + ') • ' + x.rbx + ' • ' + x.dc + '</span>' +
-            '<button type="button" class="btn" onclick="delApp(' + i + ')">ลบ</button></div>';
-        }).join("");
-      }
-      window.delApp = function (i) {
-        var a = loadApps();
-        a.splice(i, 1);
-        saveApps(a);
-        renderApps();
-      };
-      document.getElementById("applyForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var a = loadApps();
-        a.unshift({
-          rbx: document.getElementById("aRbx").value.trim(),
-          ic: document.getElementById("aIc").value.trim(),
-          age: document.getElementById("aAge").value.trim(),
-          dc: document.getElementById("aDc").value.trim()
-        });
-        saveApps(a);
-        document.getElementById("aStatus").textContent = "บันทึกใบสมัครเรียบร้อยแล้ว";
-        e.target.reset();
-        renderApps();
-      });
-      document.getElementById("clearBtn").addEventListener("click", function () {
-        mem = [];
-        try { localStorage.removeItem(KEY); } catch (_) {}
-        document.getElementById("aStatus").textContent = "ล้างใบสมัครทั้งหมดแล้ว";
-        renderApps();
-      });
-      renderApps();
-    })();
-  </script>
 </body>
 </html>
