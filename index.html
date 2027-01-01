@@ -1,466 +1,813 @@
 <!DOCTYPE html>
-<html lang="th" class="scroll-smooth">
+<html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SAIMAI TOWN · OFFICIAL ROLEPLAY</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Prompt', 'Inter', sans-serif;
-            background-color: #0b0612;
-            color: #f3f0f7;
-            overflow-x: hidden;
-        }
-        /* แสงหันตามเมาส์ */
-        #mouse-glow {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 520px;
-            height: 520px;
-            border-radius: 50%;
-            pointer-events: none;
-            background: radial-gradient(circle, rgba(168, 85, 247, 0.16) 0%, rgba(236, 72, 153, 0.06) 40%, transparent 70%);
-            transform: translate(-50%, -50%);
-            z-index: 0;
-            transition: transform 0.08s ease-out;
-        }
-        /* คลื่นแสงเมื่อคลิก */
-        .ripple-wave {
-            position: fixed;
-            border-radius: 50%;
-            pointer-events: none;
-            border: 1.5px solid rgba(192, 132, 252, 0.65);
-            transform: translate(-50%, -50%) scale(0);
-            animation: rippleAnim 0.9s ease-out forwards;
-            z-index: 50;
-        }
-        @keyframes rippleAnim {
-            0% { transform: translate(-50%, -50%) scale(0); opacity: 0.9; width: 10px; height: 10px; }
-            100% { transform: translate(-50%, -50%) scale(1); opacity: 0; width: 220px; height: 220px; }
-        }
-        .text-outline {
-            -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
-            color: transparent;
-        }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.025);
-            border: 1px solid rgba(168, 85, 247, 0.18);
-            backdrop-filter: blur(12px);
-        }
-        .glass-card:hover {
-            border-color: rgba(192, 132, 252, 0.45);
-            background: rgba(168, 85, 247, 0.06);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAIMAI TOWN · OFFICIAL ROLEPLAY</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090510;
+      --purple: #a855f7;
+      --pink: #ec4899;
+      --cyan: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Prompt', sans-serif;
+      background: var(--bg);
+      color: #f5f3ff;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    /* Ambient grid + radial purple glow */
+    .bg-grid {
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(168, 85, 247, 0.28), transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(236, 72, 153, 0.12), transparent 45%),
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
+    /* Mouse spotlight */
+    #cursor-glow {
+      position: fixed;
+      width: 460px;
+      height: 460px;
+      border-radius: 9999px;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(192,132,252,0.22) 0%, rgba(236,72,153,0.09) 38%, transparent 70%);
+      z-index: 5;
+      transition: width .2s, height .2s;
+    }
+    /* Click ripple */
+    .ripple {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      border: 2px solid rgba(216,180,254,0.85);
+      box-shadow: 0 0 24px rgba(168,85,247,0.45);
+      transform: translate(-50%, -50%) scale(0.1);
+      animation: rippleOut 0.85s cubic-bezier(.16,.84,.44,1) forwards;
+      z-index: 60;
+    }
+    @keyframes rippleOut {
+      0% { width: 14px; height: 14px; opacity: .95; transform: translate(-50%,-50%) scale(.2); }
+      100% { width: 240px; height: 240px; opacity: 0; transform: translate(-50%,-50%) scale(1); }
+    }
+    /* Hero hollow outline text */
+    .hero-outline {
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(255,255,255,0.92);
+      text-shadow: 0 0 32px rgba(168,85,247,0.35);
+    }
+    /* Floating mascot */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .float-mascot { animation: floatSlow 3.6s ease-in-out infinite; }
+    /* Glass card */
+    .glass {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(192,132,252,0.18);
+      backdrop-filter: blur(12px);
+      transition: transform .22s ease, border-color .22s ease, background .22s ease, box-shadow .22s ease;
+    }
+    .glass:hover {
+      border-color: rgba(216,180,254,0.48);
+      background: rgba(168,85,247,0.08);
+      box-shadow: 0 12px 36px -12px rgba(168,85,247,0.35);
+    }
+    /* ID Card holographic sheen */
+    .id-card {
+      background: linear-gradient(135deg, rgba(168,85,247,0.28), rgba(15,10,28,0.92) 45%, rgba(236,72,153,0.24));
+      border: 1px solid rgba(255,255,255,0.22);
+      transform-style: preserve-3d;
+      transition: transform .15s ease-out;
+    }
+    .toast-pop {
+      animation: toastIn .25s ease-out;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px) scale(.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
 </head>
-<body class="relative min-h-screen selection:bg-purple-600 selection:text-white">
+<body class="bg-grid selection:bg-purple-600 selection:text-white">
+  <div id="cursor-glow"></div>
 
-    <!-- แสงติดตามเมาส์ -->
-    <div id="mouse-glow"></div>
+  <!-- Topbar -->
+  <header class="sticky top-0 z-40 h-16 border-b border-purple-500/20 bg-[#090510]/80 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto h-full px-4 flex items-center justify-between gap-3">
+      <button onclick="navigate('/')" class="flex items-center gap-2.5 text-left group">
+        <span class="w-9 h-9 rounded-full bg-gradient-to-tr from-purple-600 to-pink-500 p-[1.5px] shadow-lg shadow-purple-900/50">
+          <span class="w-full h-full rounded-full bg-[#12091f] flex items-center justify-center text-xs font-extrabold text-purple-200">SM</span>
+        </span>
+        <span class="font-extrabold tracking-wider text-sm sm:text-base text-white group-hover:text-purple-200 transition">SAIMAI TOWN</span>
+      </button>
 
-    <!-- Navigation Bar -->
-    <header class="sticky top-0 z-40 border-b border-purple-900/30 bg-[#0b0612]/75 backdrop-blur-md">
-        <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-3 group">
-                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-purple-500/30 to-pink-500/30 border border-purple-400/40 flex items-center justify-center shadow-md shadow-purple-900/40">
-                    <span class="text-sm font-bold text-purple-200">SM</span>
-                </div>
-                <span class="font-bold tracking-wider text-sm md:text-base text-white">SAIMAI TOWN</span>
-            </a>
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="openSearch()" aria-label="ค้นหา" class="p-2.5 rounded-full text-purple-200/80 hover:text-white hover:bg-white/10 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button onclick="toggleDrawer(true)" aria-label="เมนู" class="p-2.5 rounded-full text-purple-200/80 hover:text-white hover:bg-white/10 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-            <div class="flex items-center gap-2">
-                <button aria-label="ค้นหา" class="p-2 rounded-full text-gray-300 hover:text-white hover:bg-white/10 transition flex items-center gap-2">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                    </svg>
-                </button>
-                <button aria-label="เมนู" class="p-2 rounded-full text-gray-300 hover:text-white hover:bg-white/10 transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                </button>
-            </div>
+  <!-- Slide-out Drawer Menu -->
+  <div id="drawer-backdrop" onclick="toggleDrawer(false)" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden"></div>
+  <aside id="drawer" class="fixed top-0 right-0 z-50 h-full w-80 max-w-[86vw] bg-[#10081c] border-l border-purple-500/25 p-5 translate-x-full transition-transform duration-200 flex flex-col justify-between overflow-y-auto">
+    <div>
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-full bg-purple-600/30 border border-purple-400/40 flex items-center justify-center text-xs font-bold">SM</span>
+          <span class="font-bold text-sm tracking-wide">SAIMAI TOWN</span>
         </div>
-    </header>
+        <button onclick="toggleDrawer(false)" class="p-1.5 rounded-lg hover:bg-white/10 text-gray-300">✕</button>
+      </div>
+      <nav class="mt-4 space-y-1 text-sm" id="drawer-links"></nav>
+    </div>
+    <div class="pt-4 border-t border-white/10 text-xs text-gray-400 flex items-center justify-between">
+      <span>v2.4.0 Production</span>
+      <span class="text-emerald-400">● Online</span>
+    </div>
+  </aside>
 
-    <main class="relative z-10">
-        <!-- HERO SECTION -->
-        <section class="relative pt-20 pb-24 px-5 overflow-hidden">
-            <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-purple-700/20 blur-[120px] rounded-full pointer-events-none"></div>
-            
-            <div class="max-w-5xl mx-auto text-center relative">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-950/30 text-purple-200 text-xs tracking-widest uppercase mb-8">
-                    <span class="w-1.5 h-1.5 rounded-full bg-pink-400 animate-pulse"></span>
-                    <em>SAIMAI TOWN · OFFICIAL ROLEPLAY</em>
-                </div>
+  <!-- Search Modal -->
+  <div id="search-modal" onclick="if(event.target===this)closeSearch()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-start justify-center pt-20 px-4">
+    <div class="w-full max-w-xl rounded-2xl bg-[#12091f] border border-purple-400/30 overflow-hidden shadow-2xl">
+      <div class="flex items-center gap-3 px-4 py-3 border-b border-white/10">
+        <span class="text-purple-300">🔍</span>
+        <input id="search-input" oninput="renderSearchResults()" type="text" placeholder="ค้นหากฎ, ค่าปรับ, หน้าเว็บ, สินค้า..." class="w-full bg-transparent text-sm text-white outline-none" />
+        <button onclick="closeSearch()" class="text-xs text-gray-400 hover:text-white">ESC</button>
+      </div>
+      <div id="search-results" class="max-h-80 overflow-y-auto p-2 space-y-1 text-sm"></div>
+    </div>
+  </div>
 
-                <h1 class="text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-[0.22em] text-white mb-6 select-none leading-tight">
-                    <span class="block">SAIMAI</span>
-                    <span class="block text-outline mt-1">TOWN.</span>
-                </h1>
+  <!-- Main View Container -->
+  <main id="app" class="relative z-10 max-w-6xl mx-auto px-4 py-8"></main>
 
-                <p class="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto mb-10">
-                    ยินดีต้อนรับสู่ SAIMAI TOWN — <em class="text-pink-300 not-italic font-medium">มิตรภาพอบอุ่น</em>
-                </p>
+  <!-- Shared Footer -->
+  <footer class="relative z-10 border-t border-purple-500/20 bg-[#07040d]/90 mt-16">
+    <div class="max-w-6xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-12 h-12 rounded-2xl bg-purple-950/60 border border-purple-400/30 flex items-center justify-center text-2xl float-mascot">🦄</div>
+          <div>
+            <div class="font-extrabold tracking-wide text-white">SAIMAI <span class="text-purple-300 font-medium">TOWN</span></div>
+            <div class="text-xs text-purple-300/80">Official Roleplay Community</div>
+          </div>
+        </div>
+        <p class="text-sm text-gray-400 leading-relaxed mb-4">
+          โลกโรลเพลย์สีสันสดใสที่เน้นมิตรภาพ ความสนุก และกติกาที่ชัดเจน ให้ทุกบทบาทและทุกเรื่องราวของคุณมีความหมายในสังคมคุณภาพแห่งนี้
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="toast('เปิดลิงก์ Discord Official (ตัวอย่าง)')" class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-xs hover:bg-white/10 transition">Discord Official</button>
+          <button onclick="toast('เปิดลิงก์ Facebook Official (ตัวอย่าง)')" class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-xs hover:bg-white/10 transition">Facebook Official</button>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-purple-300 mb-3">กฎหมายและข้อมูลเมือง</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><button onclick="navigate('/rules/saimai')" class="hover:text-white">SAIMAI RULES (กฎเมืองทั่วไป)</button></li>
+          <li><button onclick="navigate('/rules/saimai')" class="hover:text-white">COUNCIL RULES (กฎสภาและศาล)</button></li>
+          <li><button onclick="navigate('/rules/police')" class="hover:text-white">POLICE RULES (กฎตำรวจ สน.)</button></li>
+          <li><button onclick="navigate('/rules/medical')" class="hover:text-white">MEDICAL RULES (กฎแพทย์ EMS)</button></li>
+          <li><button onclick="navigate('/rules/activity')" class="hover:text-white">ACTIVITY RULES (กฎกิจกรรม)</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-purple-300 mb-3">เริ่มต้นเล่น</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><button onclick="navigate('/guide')" class="hover:text-white">คู่มือสมัคร Whitelist</button></li>
+          <li><button onclick="navigate('/apply')" class="hover:text-white">สมัคร Whitelist</button></li>
+          <li><button onclick="navigate('/guide')" class="hover:text-white">วิธีเข้าเล่นเมือง</button></li>
+          <li><button onclick="navigate('/news')" class="hover:text-white">ข่าวสารและประกาศ</button></li>
+          <li><button onclick="navigate('/cases')" class="hover:text-white">คำพิพากษาคดี</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-purple-300 mb-3">ศูนย์สนับสนุน</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><button onclick="navigate('/help')" class="hover:text-white">ศูนย์ช่วยเหลือ & FAQ</button></li>
+          <li><button onclick="navigate('/shop')" class="hover:text-white">ร้านค้า SAIMAI SHOP</button></li>
+          <li><button onclick="navigate('/apply')" class="hover:text-white">บัตรพลเมือง & Verify</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-2">
+        <span>© 2027 SAIMAI TOWN. All rights reserved.</span>
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>v2.4.0 Production</span>
+      </div>
+    </div>
+  </footer>
 
-                <div class="flex flex-wrap items-center justify-center gap-4 mb-10">
-                    <a href="#whitelist" class="px-7 py-3.5 rounded-full bg-white text-[#0b0612] font-semibold text-sm hover:bg-purple-100 transition shadow-lg shadow-white/10">
-                        สมัคร Whitelist
-                    </a>
-                    <a href="#rules" class="px-7 py-3.5 rounded-full border border-purple-400/40 bg-purple-950/30 text-white font-medium text-sm hover:bg-purple-900/40 transition">
-                        อ่านกฎเมือง
-                    </a>
-                    <a href="#discord" class="px-7 py-3.5 rounded-full border border-white/15 bg-white/5 text-gray-200 font-medium text-sm hover:bg-white/10 transition">
-                        Discord ทางการ
-                    </a>
-                </div>
+  <!-- Toast Container -->
+  <div id="toast-wrap" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
 
-                <p class="text-xs text-gray-500 tracking-wide">
-                    ขยับเมาส์ให้แสงหันตาม · คลิกเพื่อส่งคลื่นแสง
-                </p>
-            </div>
+  <script>
+    const DATA = {
+      heroPhrases: ['มิตรภาพอบอุ่น', 'กติกาชัดเจน ยุติธรรม', 'เสียงสมจริง 3D Voice'],
+      rules: {
+        saimai: {
+          title: 'กฎเมืองทั่วไป', badge: 'หมวดใหญ่ที่ 1 · SAIMAI RULES',
+          desc: 'กฎเมืองทั่วไป & กติกาการเล่น Roleplay · 9 หัวข้อ · ผู้เล่น · ประชาชนทั่วไป',
+          items: [
+            ['01 กฎเรื่องคำหยาบและการบูลลี่', 'Toxic 0 Harassment Rules · 6 หัวข้อย่อย', 'ห้ามด่าทอ เหยียดเพศ เชื้อชาติ หรือสร้างความเดือดร้อนรำคาญในทุกช่องทาง รวมถึงการบูลลี่ซ้ำซาก'],
+            ['02 กฎเมืองทั่วไป 41 ข้อ', 'General City Rules · 41 ข้อ', 'เคารพบทบาท RP ห้ามออกจากเมืองขณะเกิดเหตุ ห้ามนำข้อมูล OOC มาใช้ใน IC'],
+            ['03 ความผิดร้ายแรง', 'Severe Violations', 'การโกงระบบ การใช้บั๊ก หรือการคุกคามนอกเกม มีโทษสูงสุดถึงแบนถาวร'],
+            ['04 การตั้งชื่อ', 'Naming Rules', 'ตั้งชื่อตัวละครให้เหมาะสมกับบริบทเมือง ห้ามใช้ชื่อล้อเลียนเจ้าหน้าที่หรือบุคคลสาธารณะ'],
+            ['05 คำแนะนำการเล่น & แจ้งเรื่องร้องเรียน', 'Guide & Ticket Admin', 'ถ่ายคลิปหลักฐานทุกครั้งก่อนเปิด Ticket เพื่อความรวดเร็วในการตรวจสอบ'],
+            ['06 กฎผู้เล่นใหม่ 7 วัน', 'New Player Protection', 'คุ้มครองผู้เล่นใหม่ 7 วันแรกจากการปล้น/ทำร้ายโดยไม่มีเหตุอันควร'],
+            ['07 กฎการโพสต์โซเชียลในเมือง', 'Twitter / X Rules', 'ห้ามโพสต์เนื้อหา 18+ การเมือง หรือยุยงให้เกิดความแตกแยก'],
+            ['08 กฎ Roleplay พื้นฐาน 15 มาตรา', 'Core Roleplay Codes', 'Fear RP, Powergaming, Metagaming, NLR และกติกาการโต้ตอบระหว่างเหตุการณ์'],
+            ['09 กฎอาชญากรรม & พื้นที่โซน', 'Zone & Crime Rules', 'แยกความแตกต่างระหว่าง Safe Zone, Green Zone และ Red Zone']
+          ]
+        },
+        police: {
+          title: 'กฎตำรวจ สน.', badge: 'หมวดใหญ่ที่ 3 · POLICE RULES',
+          desc: 'บังคับใช้กฎหมายและระเบียบการปฏิบัติของเจ้าหน้าที่ สน. [SAIMAI TOWN]',
+          fines: [
+            ['01', 'พื้นที่สุ่มเสี่ยง', 'สาธารณะ', '5,000 IC', '5 นาที / คุก'],
+            ['02', 'หมิ่นเจ้าพนักงาน', 'สาธารณะ', '10,000 IC', '10 นาที'],
+            ['03', 'หลบหนีการจับกุม', 'อาชญากรรม', '30,000 IC', '30 นาที'],
+            ['04', 'พกพาอาวุธผิดกฎหมาย', 'อาชญากรรม', '20,000 IC', '15 นาที'],
+            ['05', 'สมรู้ร่วมคิด', 'การฟอก', 'สร้างต่อเนื่อง', '15 นาที'],
+            ['06', 'ทำลายหลักฐาน', 'การฟอก', 'สั่งปรับ x5', '15 นาที'],
+            ['07', 'แสดงอาวุธในพื้นที่สาธารณะ', 'พื้นที่สาธารณะ', '5,000 IC', '5 นาที'],
+            ['08', 'สวมใส่หน้ากาก / ปิดบังใบหน้า', 'พื้นที่สาธารณะ', '5,000 IC', '5 นาที'],
+            ['09', 'ส่งข้อความก่อความเดือดร้อน', 'สาธารณะ', '10,000 IC', '10 นาที'],
+            ['10', 'ไม่สวมเข็มขัด / อนาจารในที่สาธารณะ', 'สาธารณะ', '30,000 IC', '10 นาที'],
+            ['11', 'ไม่จ่ายค่าเสียหายให้ผู้กรรโชก', 'การฟอก', '30,000 IC', '10 นาที'],
+            ['12', 'ฝ่าฝืนเจตนา ขับรถโดยไม่เคารพกฎจราจร', 'การฟอก', '50,000 IC', '10 นาที'],
+            ['13', 'ทำงานเกินเส้นทาง', 'การฟอก', '50,000 IC', '10 นาที']
+          ],
+          items: [
+            ['03 คำศัพท์และวิธีการปฏิบัติหน้าที่ของตำรวจ', 'Police Terms & Duty Guide · 12 หัวข้อสำคัญ', 'แนวทางการสื่อสารวิทยุ การตั้งด่าน และการเข้าระงับเหตุ'],
+            ['04 มาตรการยับยั้งสูงสุด (กรณียิง 0 Curfew)', 'Level Maximum', 'เงื่อนไขการใช้อาวุธและยกระดับปฏิบัติการในพื้นที่เสี่ยง'],
+            ['05 กฎพื้นที่เคอร์ฟิว', 'Curfew Rules', 'ช่วงเวลาจำกัดการเคลื่อนไหวและข้อยกเว้นของหน่วยราชการ'],
+            ['06 รูปแบบการปฏิบัติหน้าที่ของตำรวจในพื้นที่เขตแดง', 'Rated Areas Rules', 'กติกาการเข้าตรวจค้น การเจรจา และการถอนกำลัง']
+          ]
+        },
+        medical: {
+          title: 'กฎแพทย์ EMS', badge: 'หมวดใหญ่ที่ 4 · MEDICAL RULES',
+          desc: 'จรรยาบรรณ อัตราค่ารักษา และระเบียบการปฏิบัติของหน่วยแพทย์ [SAIMAI-MD]',
+          items: [
+            ['01 จรรยาบรรณแพทย์ที่ต้องยึดถือตลอดเวลาร่วมสวมใส่', 'Medical Ethics · 8 ข้อ', 'รักษาผู้ป่วยอย่างเท่าเทียม ปฏิบัติตามลำดับความรุนแรง'],
+            ['02 ขอบเขตพื้นที่และทางติดสินของแพทย์', 'Jurisdiction', 'พื้นที่ปลอดภัยของโรงพยาบาลและการรับส่งผู้บาดเจ็บ'],
+            ['03 กติกาการเรียกและการรักษากระจก', 'Dispatch & Treatment', 'อัตราค่ารักษาพื้นฐาน 2,000 IC และระบบบิล รพ. 24 ชม.'],
+            ['08 อัตราค่ารักษาพยาบาล & เครื่องคิดเงินบิล รพ. [SAIMAI-MD]', 'Billing Tool', 'คำนวณค่าบริการและคัดลอกบิลส่งในเกมได้ทันที']
+          ]
+        },
+        activity: {
+          title: 'กฎกิจกรรม', badge: 'หมวดใหญ่ที่ 5 · ACTIVITY RULES',
+          desc: 'กติกาอีเวนต์ กฎเหล็กห้ามพันธมิตร และกติกา Airdrop',
+          items: [
+            ['01 กฎหมายคุกใต้ดิน (การติดสินบนของมืดและแก็งกท)', 'Underground Rules', 'กติกาการเจรจา การแลกเปลี่ยน และบทลงโทษเมื่อผิดเงื่อนไข']
+          ]
+        }
+      },
+      shop: [
+        { name: 'HAKURO SET', cat: 'เซ็ตไอเทม', rarity: 'แรร์', pts: 349, tag: 'Training & Roleplay' },
+        { name: 'HAKURO POOLCUE', cat: 'สกิน', rarity: 'แรร์', pts: 199, tag: 'Training & Roleplay' },
+        { name: 'HAKURO Kunai', cat: 'ไอเทม', rarity: 'แรร์', pts: 149, tag: 'Training & Roleplay' },
+        { name: 'Y2K SET', cat: 'เซ็ตไอเทม', rarity: 'อีปิก', pts: 459, tag: 'Pastel Edition' }
+      ],
+      news: [
+        { date: '27 พ.ค. 2569', tag: 'เปิดรับสมัคร', title: 'เปิดรับสมัคร Whitelist รอบใหม่ — ต้อนรับพลเมืองสู่เมืองสายไหม SAIMAI TOWN!', body: 'ปรับปรุงระบบตรวจจับและอัปเดตเอกสารกฎหมายใหม่ รองรับผู้เล่นสูงสุด 256 คน' }
+      ],
+      cases: [
+        { id: 'SMT-J-2601', date: '22 พ.ค. 2569', tags: ['RP-003', 'OEN-001'], desc: 'สถานะ ดำเนินการพิจารณาพยานและตรวจสอบ Combat Logging (CL) ระหว่างควบคุมตัว' },
+        { id: 'SMT-J-2590', date: '22 พ.ค. 2569', tags: ['ZONE-001'], desc: 'คดีพิพาทพื้นที่ Green Zone บริเวณหน้าโรงพยาบาลสายไหม' },
+        { id: 'SMT-J-2584', date: '22 พ.ค. 2569', tags: ['EMS-001', 'CIV-001'], desc: 'คำสั่งชำระค่าเสียหายจากแพทย์และข้อตกลงคู่กรณี' }
+      ],
+      faqs: [
+        ['ยืนยันตัวตนไม่ผ่าน ต้องทำอย่างไร?', 'ตรวจสอบว่า Username Roblox อยู่ในกลุ่ม SAIMAI TEAM และเชื่อมต่อบัญชี Discord ถูกต้อง จากนั้นกดรับ Whitelist อีกครั้ง'],
+        ['ได้ Whitelist แล้ว แต่ยศยังไม่ขึ้นใน Discord?', 'รอระบบซิงก์ประมาณ 5–10 วินาที หรือกดปุ่มรีเฟรชบัตรพลเมืองในหน้า /apply'],
+        ['ผ่าน Whitelist แล้ว สมัครต่อได้ไหม?', 'ได้ สามารถตรวจสอบ Resident ID และเข้าสู่ขั้นตอนเชื่อม Discord เพื่อยืนยันตัวตนได้ทันที']
+      ]
+    };
+
+    const navItems = [
+      { path: '/', label: 'หน้าแรก' },
+      { path: '/rules/saimai', label: 'กฎเมือง' },
+      { path: '/apply', label: 'สมัคร Whitelist' },
+      { path: '/shop', label: 'ร้านค้า' },
+      { path: '/news', label: 'ข่าวสาร' },
+      { path: '/cases', label: 'คดี' },
+      { path: '/guide', label: 'คู่มือ' },
+      { path: '/help', label: 'ช่วยเหลือ' },
+      { path: '/rules/police', label: 'ตารางค่าปรับตำรวจ' },
+      { path: '/rules/medical', label: 'กฎแพทย์ EMS' },
+      { path: '/rules/activity', label: 'กฎกิจกรรม' }
+    ];
+
+    let currentPath = '/';
+    let fineCat = 'ทั้งหมด';
+    let shopCat = 'ทั้งหมด';
+    let shopRarity = 'ทั้งหมด';
+    let shopQuery = '';
+
+    function toast(msg) {
+      const wrap = document.getElementById('toast-wrap');
+      const el = document.createElement('div');
+      el.className = 'toast-pop px-4 py-2.5 rounded-xl bg-[#1b0f2e] border border-purple-400/40 text-xs sm:text-sm text-white shadow-xl';
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 2400);
+    }
+
+    function copyText(txt) {
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      toast('คัดลอกแล้ว: ' + txt);
+    }
+
+    function toggleDrawer(open) {
+      const backdrop = document.getElementById('drawer-backdrop');
+      const drawer = document.getElementById('drawer');
+      backdrop.classList.toggle('hidden', !open);
+      drawer.classList.toggle('translate-x-full', !open);
+    }
+
+    function openSearch() {
+      const m = document.getElementById('search-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      document.getElementById('search-input').focus();
+      renderSearchResults();
+    }
+
+    function closeSearch() {
+      const m = document.getElementById('search-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function renderSearchResults() {
+      const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+      const box = document.getElementById('search-results');
+      const entries = [
+        ...navItems.map(n => ({ label: n.label, sub: n.path, path: n.path })),
+        ...DATA.rules.police.fines.map(f => ({ label: `ค่าปรับ #${f[0]} ${f[1]}`, sub: `${f[3]} · ${f[4]}`, path: '/rules/police' })),
+        ...DATA.shop.map(s => ({ label: s.name, sub: `${s.cat} · ${s.pts} point`, path: '/shop' }))
+      ].filter(e => !q || e.label.toLowerCase().includes(q) || e.sub.toLowerCase().includes(q));
+
+      box.innerHTML = entries.slice(0, 12).map(e => `
+        <button onclick="closeSearch();navigate('${e.path}')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-purple-500/15 flex items-center justify-between">
+          <span class="text-white">${e.label}</span>
+          <span class="text-xs text-purple-300">${e.sub}</span>
+        </button>
+      `).join('') || '<div class="p-4 text-center text-gray-500">ไม่พบผลลัพธ์</div>';
+    }
+
+    function renderDrawerLinks() {
+      document.getElementById('drawer-links').innerHTML = navItems.map(n => `
+        <button onclick="toggleDrawer(false);navigate('${n.path}')" class="w-full text-left px-3.5 py-2.5 rounded-xl ${currentPath===n.path ? 'bg-purple-600/30 text-white border border-purple-400/30' : 'text-gray-300 hover:bg-white/5'} transition">
+          ${n.label}
+        </button>
+      `).join('');
+    }
+
+    function navigate(path) {
+      currentPath = path;
+      renderDrawerLinks();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const app = document.getElementById('app');
+
+      if (path === '/') app.innerHTML = viewHome();
+      else if (path.startsWith('/rules/')) app.innerHTML = viewRules(path.split('/')[2]);
+      else if (path === '/apply') app.innerHTML = viewApply();
+      else if (path === '/shop') app.innerHTML = viewShop();
+      else if (path === '/news') app.innerHTML = viewNews();
+      else if (path === '/cases') app.innerHTML = viewCases();
+      else if (path === '/guide') app.innerHTML = viewGuide();
+      else if (path === '/help') app.innerHTML = viewHelp();
+      else app.innerHTML = viewHome();
+
+      if (path === '/') startTypewriter();
+    }
+
+    function viewHome() {
+      return `
+        <section class="py-10 sm:py-16 text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/60 border border-purple-400/30 text-xs tracking-widest uppercase text-purple-200 mb-6">
+            <span class="w-2 h-2 rounded-full bg-pink-400 animate-ping"></span>
+            SAIMAI TOWN · OFFICIAL ROLEPLAY
+          </div>
+          <h1 class="text-5xl sm:text-8xl font-black tracking-[0.18em] leading-none mb-5">
+            <span class="block text-white">SAIMAI</span>
+            <span class="block hero-outline mt-1">TOWN.</span>
+          </h1>
+          <p class="text-base sm:text-lg text-gray-300 mb-8">
+            ยินดีต้อนรับสู่ SAIMAI TOWN — <span id="hero-type" class="text-pink-300 font-semibold">มิตรภาพอบอุ่น</span>
+          </p>
+          <div class="flex flex-wrap justify-center gap-3 mb-6">
+            <button onclick="navigate('/apply')" class="px-7 py-3.5 rounded-full bg-white text-[#090510] font-bold text-sm hover:bg-purple-100 transition shadow-lg">สมัคร Whitelist →</button>
+            <button onclick="navigate('/rules/saimai')" class="px-7 py-3.5 rounded-full glass text-white font-semibold text-sm">อ่านกฎเมือง</button>
+            <button onclick="toast('เปิด Discord ทางการ (ตัวอย่าง)')" class="px-7 py-3.5 rounded-full bg-white/5 border border-white/15 text-gray-200 text-sm hover:bg-white/10 transition">Discord ทางการ ↗</button>
+          </div>
+          <p class="text-xs text-gray-500">ขยับเมาส์ให้แสงหันตาม · คลิกเพื่อส่งคลื่นแสง</p>
         </section>
 
-        <!-- 01 — ประมวลกฎหมายเมือง -->
-        <section id="rules" class="max-w-6xl mx-auto px-5 py-16">
-            <div class="mb-10">
-                <p class="text-xs font-semibold tracking-widest uppercase text-purple-400 mb-2"><em>01 — ประมวลกฎหมายเมือง</em></p>
-                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-3">กฎทุกหมวด ในที่เดียว</h2>
-                <p class="text-gray-400 text-sm sm:text-base">อ่านง่าย ค้นหาได้ทุกข้อ แชร์ลิงก์ไปยังหัวข้อที่ต้องการได้ทันที</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                <!-- SAIMAI RULES -->
-                <a href="#" class="glass-card rounded-2xl p-6 transition group flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between text-[11px] font-semibold tracking-wider text-purple-300 uppercase mb-4">
-                            <span>09 หัวข้อ</span>
-                            <span>SAIMAI RULES</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-purple-200 transition">กฎเมืองทั่วไป</h3>
-                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
-                            กฎคำหยาบ Toxic, กฎเมืองทั่วไป 41 ข้อ, ความผิดร้ายแรง, การตั้งชื่อ, ผู้เล่นใหม่ 7 วัน, Twitter/X, RP 15 มาตรา และ Safe Zone
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-gray-300">
-                        <span>น้องสายไหม</span>
-                        <span class="text-purple-300 group-hover:translate-x-1 transition">เปิดอ่าน →</span>
-                    </div>
-                </a>
-
-                <!-- COUNCIL RULES -->
-                <a href="#" class="glass-card rounded-2xl p-6 transition group flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between text-[11px] font-semibold tracking-wider text-purple-300 uppercase mb-4">
-                            <span>10 หัวข้อ</span>
-                            <span>COUNCIL RULES</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-purple-200 transition">กฎสภาและศาล</h3>
-                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
-                            กฎระเบียบสภา ศาลเมือง สตอรี่ Protect, Blacklist และการลงทะเบียนแก๊ง/ชุด
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-gray-300">
-                        <span>ท่านสภาตัวน้อย</span>
-                        <span class="text-purple-300 group-hover:translate-x-1 transition">เปิดอ่าน →</span>
-                    </div>
-                </a>
-
-                <!-- POLICE RULES -->
-                <a href="#" class="glass-card rounded-2xl p-6 transition group flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between text-[11px] font-semibold tracking-wider text-purple-300 uppercase mb-4">
-                            <span>10 หัวข้อ</span>
-                            <span>POLICE RULES</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-purple-200 transition">กฎตำรวจ สน.</h3>
-                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
-                            กฎตำรวจ สน. การไล่ล่า 10 วินาที, ไซเรน, เคอร์ฟิว และตารางค่าปรับ 13 ข้อ
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-gray-300">
-                        <span>ผู้หมวดสายไหม</span>
-                        <span class="text-purple-300 group-hover:translate-x-1 transition">เปิดอ่าน →</span>
-                    </div>
-                </a>
-
-                <!-- MEDICAL RULES -->
-                <a href="#" class="glass-card rounded-2xl p-6 transition group flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between text-[11px] font-semibold tracking-wider text-purple-300 uppercase mb-4">
-                            <span>09 หัวข้อ</span>
-                            <span>MEDICAL RULES</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-purple-200 transition">กฎแพทย์ EMS</h3>
-                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
-                            กฎแพทย์ SAIMAI-MD อัตราค่ารักษา 2,000 IC และระบบคิดเงินบิล รพ. 24 ชม.
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-gray-300">
-                        <span>คุณหมอใจดี</span>
-                        <span class="text-purple-300 group-hover:translate-x-1 transition">เปิดอ่าน →</span>
-                    </div>
-                </a>
-
-                <!-- ACTIVITY RULES -->
-                <a href="#" class="glass-card rounded-2xl p-6 transition group flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between text-[11px] font-semibold tracking-wider text-purple-300 uppercase mb-4">
-                            <span>08 หัวข้อ</span>
-                            <span>ACTIVITY RULES</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-purple-200 transition">กฎกิจกรรม</h3>
-                        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
-                            กฎกิจกรรม 19 ข้อ, กฎเหล็กห้ามพันธมิตร และกติกา Airdrop ประชาชน / แก๊ง & ครอบครัว
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-gray-300">
-                        <span>น้องกิจกรรมสายไหม</span>
-                        <span class="text-purple-300 group-hover:translate-x-1 transition">เปิดอ่าน →</span>
-                    </div>
-                </a>
-
-                <!-- Search Rules Box -->
-                <div class="glass-card rounded-2xl p-6 flex flex-col items-center justify-center text-center cursor-pointer border-dashed">
-                    <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center mb-4 text-purple-300">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-1">ค้นหากฎทุกข้อ</h3>
-                    <p class="text-xs text-gray-400">กด <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-gray-200">⌘ K</kbd> หรือ <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-gray-200">/</kbd> ได้ทุกหน้า</p>
-                </div>
-            </div>
-
-            <!-- Stats Row -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mt-10">
-                <div class="glass-card rounded-xl p-4 text-center">
-                    <div class="text-2xl font-bold text-white italic">0</div>
-                    <div class="text-xs text-gray-400 mt-1">หมวดกฎหลัก</div>
-                </div>
-                <div class="glass-card rounded-xl p-4 text-center">
-                    <div class="text-2xl font-bold text-white italic">0</div>
-                    <div class="text-xs text-gray-400 mt-1">หัวข้อย่อย</div>
-                </div>
-                <div class="glass-card rounded-xl p-4 text-center">
-                    <div class="text-2xl font-bold text-white italic">0</div>
-                    <div class="text-xs text-gray-400 mt-1">ฐานความผิดตำรวจ</div>
-                </div>
-                <div class="glass-card rounded-xl p-4 text-center">
-                    <div class="text-2xl font-bold text-white italic">0</div>
-                    <div class="text-xs text-gray-400 mt-1">พลเมือง Whitelist</div>
-                </div>
-                <div class="glass-card rounded-xl p-4 text-center col-span-2 sm:col-span-1">
-                    <div class="text-2xl font-bold text-emerald-400 italic">0</div>
-                    <div class="text-xs text-gray-400 mt-1">ออนไลน์ตอนนี้ / 256</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 02 — เริ่มต้นเล่น -->
-        <section id="whitelist" class="max-w-6xl mx-auto px-5 py-16">
-            <div class="mb-10">
-                <p class="text-xs font-semibold tracking-widest uppercase text-purple-400 mb-2"><em>02 — เริ่มต้นเล่น</em></p>
-                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-3">เข้าเมืองได้ใน 3 ขั้นตอน</h2>
-                <p class="text-gray-400 text-sm sm:text-base">ทุกขั้นตอนทำบนเว็บนี้ได้ทั้งหมด ผ่านแล้วรับ Resident ID และยศ Discord ทันที</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <a href="#" class="glass-card rounded-2xl p-6 transition group">
-                    <div class="text-3xl font-extrabold text-purple-400/80 mb-4">01</div>
-                    <h3 class="text-lg font-bold text-white mb-2 group-hover:text-purple-200 transition">อ่านคู่มือ & กฎเมือง</h3>
-                    <p class="text-sm text-gray-400">ทำความเข้าใจกติกาเมืองก่อนสมัคร</p>
-                </a>
-
-                <a href="#" class="glass-card rounded-2xl p-6 transition group">
-                    <div class="text-3xl font-extrabold text-pink-400/80 mb-4">02</div>
-                    <h3 class="text-lg font-bold text-white mb-2 group-hover:text-pink-200 transition">สมัคร Whitelist</h3>
-                    <p class="text-sm text-gray-400">เข้ากลุ่ม Roblox แล้วกรอกชื่อ IC + Username ระบบตรวจให้ใน ~5 วินาที</p>
-                </a>
-
-                <a href="#" class="glass-card rounded-2xl p-6 transition group">
-                    <div class="text-3xl font-extrabold text-indigo-400/80 mb-4">03</div>
-                    <h3 class="text-lg font-bold text-white mb-2 group-hover:text-indigo-200 transition">เข้าเมือง</h3>
-                    <p class="text-sm text-gray-400">โหลดไฟล์และกดเชื่อมต่อจากห้อง Discord ได้ในคลิกเดียว</p>
-                </a>
-            </div>
-        </section>
-
-        <!-- 03 — ทำไมต้องสายไหม -->
-        <section class="max-w-6xl mx-auto px-5 py-16">
-            <div class="mb-10">
-                <p class="text-xs font-semibold tracking-widest uppercase text-purple-400 mb-2"><em>03 — ทำไมต้องสายไหม</em></p>
-                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-3">เสน่ห์ความสนุกในโลก SAIMAI TOWN</h2>
-                <p class="text-gray-400 text-sm sm:text-base">สัมผัสประสบการณ์โรลเพลย์ที่ทั้งน่ารัก อบอุ่น และสนุกสุดมันส์ เล่นได้ง่ายๆ ผ่านโทรศัพท์มือถือของคุณ</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                <div class="glass-card rounded-2xl p-6">
-                    <p class="text-[11px] font-semibold tracking-widest text-purple-300 uppercase mb-2"><em>MOBILE & PC</em></p>
-                    <h3 class="text-lg font-bold text-white mb-1">SAIMAI TOWN เต็มระบบ</h3>
-                    <p class="text-xs text-pink-300 font-medium mb-3">ลื่นไหลทุกแพลตฟอร์ม</p>
-                    <p class="text-sm text-gray-400 leading-relaxed">รองรับการเล่นบนมือถือทั้ง Android และ iOS เซิร์ฟเวอร์ลื่นไหล เสถียร ไม่กระตุก ไม่กินสเปกเครื่อง</p>
-                </div>
-
-                <div class="glass-card rounded-2xl p-6">
-                    <p class="text-[11px] font-semibold tracking-widest text-purple-300 uppercase mb-2"><em>CUSTOM FASHION</em></p>
-                    <h3 class="text-lg font-bold text-white mb-1">คอสตูม & รถแต่งสุดคิ้วท์</h3>
-                    <p class="text-xs text-pink-300 font-medium mb-3">เฉดสีพาสเทลสวยละมุน</p>
-                    <p class="text-sm text-gray-400 leading-relaxed">แฟชั่นชุดน่ารักหลากหลายสไตล์ รถแต่งเฉดสีพาสเทลสวยงาม ขับชิลชมวิวเมืองสายไหมได้อย่างเพลิดเพลิน</p>
-                </div>
-
-                <div class="glass-card rounded-2xl p-6">
-                    <p class="text-[11px] font-semibold tracking-widest text-purple-300 uppercase mb-2"><em>NO TOXICITY</em></p>
-                    <h3 class="text-lg font-bold text-white mb-1">สังคมน่ารัก อบอุ่น เป็นมิตร</h3>
-                    <p class="text-xs text-pink-300 font-medium mb-3">อบอุ่น ปลอดภัย ไร้พิษ</p>
-                    <p class="text-sm text-gray-400 leading-relaxed">คอมมูนิตี้สายหวาน สุภาพ ปราศจาก Toxic แอดมินและผู้เล่นทุกคนพร้อมต้อนรับพลเมืองใหม่อย่างอบอุ่น</p>
-                </div>
-
-                <div class="glass-card rounded-2xl p-6">
-                    <p class="text-[11px] font-semibold tracking-widest text-purple-300 uppercase mb-2"><em>CAREER ROLEPLAY</em></p>
-                    <h3 class="text-lg font-bold text-white mb-1">อาชีพ & บทบาทหลากหลาย</h3>
-                    <p class="text-xs text-pink-300 font-medium mb-3">เลือกเส้นทางชีวิตของคุณ</p>
-                    <p class="text-sm text-gray-400 leading-relaxed">หมอพยาบาลใจดี คุณตำรวจสุดเท่ ช่างซ่อมรถ พ่อค้าแม่ค้า หรือสายธุรกิจ มีงานและกิจกรรมให้ทำไม่รู้เบื่อ</p>
-                </div>
-
-                <div class="glass-card rounded-2xl p-6">
-                    <p class="text-[11px] font-semibold tracking-widest text-purple-300 uppercase mb-2"><em>CITY FESTIVAL</em></p>
-                    <h3 class="text-lg font-bold text-white mb-1">อีเวนต์ & กิจกรรมแจกของ</h3>
-                    <p class="text-xs text-pink-300 font-medium mb-3">งานวัดสายไหม & รางวัลไม่อั้น</p>
-                    <p class="text-sm text-gray-400 leading-relaxed">เทศกาลประกวดแฟชั่นโชว์ มินิเกมชิงรางวัล กิจกรรมแข่งรถ และงานวัดสายไหม แจกไอเทมและเงินรางวัลไม่อั้น</p>
-                </div>
-
-                <div class="glass-card rounded-2xl p-6">
-                    <p class="text-[11px] font-semibold tracking-widest text-purple-300 uppercase mb-2"><em>SPATIAL AUDIO</em></p>
-                    <h3 class="text-lg font-bold text-white mb-1">ระบบเสียงสมจริง 3D Voice</h3>
-                    <p class="text-xs text-pink-300 font-medium mb-3">สมจริงเหมือนอยู่ในเมือง</p>
-                    <p class="text-sm text-gray-400 leading-relaxed">พูดคุยสื่อสารในเกมได้ยินเสียงตามระยะทาง มีมิติชัดเจน เพิ่มความสนุกและอินไปกับบทบาทโรลเพลย์</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 05 — เครื่องมือ -->
-        <section class="max-w-6xl mx-auto px-5 py-16">
-            <div class="mb-10">
-                <p class="text-xs font-semibold tracking-widest uppercase text-purple-400 mb-2"><em>05 — เครื่องมือ</em></p>
-                <h2 class="text-3xl sm:text-4xl font-bold text-white">ใช้งานจริงในเมือง</h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <a href="#" class="glass-card rounded-2xl p-7 transition group">
-                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-purple-200 transition">ตารางค่าปรับตำรวจ</h3>
-                    <p class="text-sm text-gray-400">13 ฐานความผิด กรองตามหมวด ค้นหา และคัดลอกข้อหาได้ในคลิกเดียว</p>
-                </a>
-
-                <a href="#" class="glass-card rounded-2xl p-7 transition group">
-                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-purple-200 transition">เครื่องคิดเงินบิล รพ.</h3>
-                    <p class="text-sm text-gray-400">เลือกโซน เพิ่มบริการเสริม แล้วคัดลอกบิล [SAIMAI-MD] ไปส่งในเกมได้ทันที</p>
-                </a>
-            </div>
-        </section>
-
-        <!-- Mascot Greeting Banner -->
-        <section class="max-w-5xl mx-auto px-5 py-12">
-            <div class="glass-card rounded-3xl p-8 sm:p-10 text-center bg-gradient-to-br from-purple-900/20 via-[#12091c] to-pink-900/20">
-                <p class="text-xs text-purple-300 mb-4 tracking-wide"><em>น้องสายไหม</em> · <em>ทูตประชาสัมพันธ์เมืองสายไหม</em></p>
-                <blockquote class="text-lg sm:text-2xl font-bold text-white leading-relaxed max-w-3xl mx-auto mb-8">
-                    “ยินดีต้อนรับสู่เมืองสายไหม! เล่นโรลเพลย์ให้สนุก สร้างสตอรี่ดีๆ เคารพเพื่อนร่วมเมือง และยึดมั่นในกติกานะคะ~”
-                </blockquote>
-                <a href="#whitelist" class="inline-block px-8 py-3.5 rounded-full bg-white text-[#0b0612] font-semibold text-sm hover:bg-purple-100 transition shadow-lg">
-                    สมัคร Whitelist
-                </a>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="relative z-10 border-t border-purple-900/30 bg-[#08040d] mt-16">
-        <div class="max-w-6xl mx-auto px-5 py-14">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
-                <!-- Brand -->
-                <div class="lg:col-span-2">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-9 h-9 rounded-full bg-purple-900/40 border border-purple-500/30 flex items-center justify-center text-xs font-bold text-purple-200">
-                            SM
-                        </div>
-                        <div class="text-lg font-bold tracking-wide text-white">
-                            SAIMAI <em class="font-normal text-purple-300 not-italic">TOWN</em>
-                        </div>
-                    </div>
-                    <p class="text-sm text-gray-400 leading-relaxed mb-6 max-w-sm">
-                        โลกโรลเพลย์สีสันสดใสที่เน้นมิตรภาพ ความสนุก และกติกาที่ชัดเจน ให้ทุกบทบาทและทุกเรื่องราวของคุณมีความหมายในสังคมคุณภาพแห่งนี้
-                    </p>
-                    <div class="flex items-center gap-3">
-                        <a href="#discord" class="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-200 hover:bg-white/10 transition">Discord Official</a>
-                        <a href="#facebook" class="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-200 hover:bg-white/10 transition">Facebook Official</a>
-                    </div>
-                </div>
-
-                <!-- Column 1 -->
+        <section class="py-10">
+          <p class="text-xs font-semibold tracking-widest uppercase text-purple-400 mb-1">01 — ประมวลกฎหมายเมือง</p>
+          <h2 class="text-3xl font-bold mb-2">กฎทุกหมวด ในที่เดียว</h2>
+          <p class="text-sm text-gray-400 mb-6">อ่านง่าย ค้นหาได้ทุกข้อ แชร์ลิงก์ไปยังหัวข้อที่ต้องการได้ทันที</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${[
+              ['09 หัวข้อ', 'SAIMAI RULES', 'กฎเมืองทั่วไป', 'กฎคำหยาบ Toxic, กฎเมืองทั่วไป 41 ข้อ, ความผิดร้ายแรง, การตั้งชื่อ, ผู้เล่นใหม่ 7 วัน', 'น้องสายไหม', '/rules/saimai'],
+              ['10 หัวข้อ', 'COUNCIL RULES', 'กฎสภาและศาล', 'กฎระเบียบสภา ศาลเมือง สตอรี่ Protect, Blacklist และการลงทะเบียนแก๊ง/ชุด', 'ท่านสภาตัวน้อย', '/rules/saimai'],
+              ['10 หัวข้อ', 'POLICE RULES', 'กฎตำรวจ สน.', 'กฎตำรวจ สน. การไล่ล่า 10 วินาที, ไซเรน, เคอร์ฟิว และตารางค่าปรับ 13 ข้อ', 'ผู้หมวดสายไหม', '/rules/police'],
+              ['09 หัวข้อ', 'MEDICAL RULES', 'กฎแพทย์ EMS', 'กฎแพทย์ SAIMAI-MD อัตราค่ารักษา 2,000 IC และระบบคิดเงินบิล รพ. 24 ชม.', 'คุณหมอใจดี', '/rules/medical'],
+              ['08 หัวข้อ', 'ACTIVITY RULES', 'กฎกิจกรรม', 'กฎกิจกรรม 19 ข้อ, กฎเหล็กห้ามพันธมิตร และกติกา Airdrop', 'น้องกิจกรรมสายไหม', '/rules/activity']
+            ].map(c => `
+              <button onclick="navigate('${c[6]}')" class="glass rounded-2xl p-5 text-left flex flex-col justify-between">
                 <div>
-                    <h4 class="text-xs font-semibold text-purple-300 uppercase tracking-wider mb-4"><em>กฎหมายและข้อมูลเมือง</em></h4>
-                    <ul class="space-y-2.5 text-sm text-gray-400">
-                        <li><a href="#" class="hover:text-white transition">SAIMAI RULES (กฎเมืองทั่วไป)</a></li>
-                        <li><a href="#" class="hover:text-white transition">COUNCIL RULES (กฎสภาและศาล)</a></li>
-                        <li><a href="#" class="hover:text-white transition">POLICE RULES (กฎตำรวจ สน.)</a></li>
-                        <li><a href="#" class="hover:text-white transition">MEDICAL RULES (กฎแพทย์ EMS)</a></li>
-                        <li><a href="#" class="hover:text-white transition">ACTIVITY RULES (กฎกิจกรรม)</a></li>
-                    </ul>
+                  <div class="flex justify-between text-[11px] font-semibold text-purple-300 mb-3"><span>${c[0]}</span><span>${c[1]}</span></div>
+                  <h3 class="text-lg font-bold text-white mb-1.5">${c[2]}</h3>
+                  <p class="text-xs text-gray-400 leading-relaxed">${c[3]}</p>
                 </div>
+                <div class="mt-5 pt-3 border-t border-white/10 flex justify-between text-xs text-gray-300"><span>${c[4]}</span><span class="text-purple-300">เปิดอ่าน →</span></div>
+              </button>
+            `).join('')}
+            <button onclick="openSearch()" class="glass rounded-2xl p-5 border-dashed flex flex-col items-center justify-center text-center">
+              <div class="text-2xl mb-2">🔎</div>
+              <div class="font-bold text-white">ค้นหากฎทุกข้อ</div>
+              <div class="text-xs text-gray-400 mt-1">กด / หรือคลิกเพื่อค้นหา</div>
+            </button>
+          </div>
 
-                <!-- Column 2 -->
-                <div>
-                    <h4 class="text-xs font-semibold text-purple-300 uppercase tracking-wider mb-4"><em>เริ่มต้นเล่น</em></h4>
-                    <ul class="space-y-2.5 text-sm text-gray-400">
-                        <li><a href="#" class="hover:text-white transition">คู่มือสมัคร Whitelist</a></li>
-                        <li><a href="#" class="hover:text-white transition">สมัคร Whitelist</a></li>
-                        <li><a href="#" class="hover:text-white transition">วิธีเข้าเล่นเมือง</a></li>
-                        <li><a href="#" class="hover:text-white transition">ข่าวสารและประกาศ</a></li>
-                        <li><a href="#" class="hover:text-white transition">คำพิพากษาคดี</a></li>
-                    </ul>
-                </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-6">
+            ${[['4','หมวดกฎหลัก'],['46','หัวข้อย่อย'],['13','ฐานความผิดตำรวจ'],['1,719','พลเมือง Whitelist'],['158','ออนไลน์ตอนนี้ / 256']].map(s => `
+              <div class="glass rounded-xl p-4 text-center">
+                <div class="text-2xl font-extrabold italic text-white">${s[0]}</div>
+                <div class="text-xs text-gray-400 mt-1">${s[1]}</div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
 
-                <!-- Column 3 -->
-                <div>
-                    <h4 class="text-xs font-semibold text-purple-300 uppercase tracking-wider mb-4"><em>ศูนย์สนับสนุน</em></h4>
-                    <ul class="space-y-2.5 text-sm text-gray-400">
-                        <li><a href="#" class="hover:text-white transition">ศูนย์ช่วยเหลือ & FAQ</a></li>
-                        <li><a href="#" class="hover:text-white transition">ข้อกำหนดการใช้งาน</a></li>
-                        <li><a href="#" class="hover:text-white transition">นโยบายความเป็นส่วนตัว</a></li>
-                    </ul>
-                </div>
+        <section class="py-10">
+          <p class="text-xs font-semibold tracking-widest uppercase text-purple-400 mb-1">02 — เริ่มต้นเล่น</p>
+          <h2 class="text-3xl font-bold mb-6">เข้าเมืองได้ใน 3 ขั้นตอน</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${[['01','อ่านคู่มือ & กฎเมือง','ทำความเข้าใจกติกาเมืองก่อนสมัคร','/guide'],['02','สมัคร Whitelist','เข้ากลุ่ม Roblox แล้วกรอกชื่อ IC + Username ระบบตรวจให้ใน ~5 วินาที','/apply'],['03','เข้าเมือง','โหลดไฟล์และกดเชื่อมต่อจากห้อง Discord ได้ในคลิกเดียว','/guide']].map(s => `
+              <button onclick="navigate('${s[3]}')" class="glass rounded-2xl p-6 text-left">
+                <div class="text-3xl font-black text-purple-400 mb-3">${s[0]}</div>
+                <h3 class="font-bold text-lg text-white mb-1">${s[1]}</h3>
+                <p class="text-xs text-gray-400">${s[2]}</p>
+              </button>
+            `).join('')}
+          </div>
+        </section>
+
+        <section class="py-10">
+          <p class="text-xs font-semibold tracking-widest uppercase text-purple-400 mb-1">03 — ทำไมต้องสายไหม</p>
+          <h2 class="text-3xl font-bold mb-6">เสน่ห์ความสนุกในโลก SAIMAI TOWN</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${[
+              ['MOBILE & PC','SAIMAI TOWN เต็มระบบ','รองรับมือถือทั้ง Android และ iOS ลื่นไหล เสถียร ไม่กระตุก'],
+              ['CUSTOM FASHION','คอสตูม & รถแต่งสุดคิ้วท์','แฟชั่นชุดน่ารักและรถแต่งเฉดสีพาสเทลสวยละมุน'],
+              ['NO TOXICITY','สังคมน่ารัก อบอุ่น เป็นมิตร','คอมมูนิตี้สายหวาน สุภาพ ปราศจาก Toxic'],
+              ['CAREER ROLEPLAY','อาชีพ & บทบาทหลากหลาย','หมอ ตำรวจ ช่างซ่อมรถ สายธุรกิจ และกิจกรรมมากมาย'],
+              ['CITY FESTIVAL','อีเวนต์ & กิจกรรมแจกของ','งานวัดสายไหม มินิเกมชิงรางวัล และแฟชั่นโชว์'],
+              ['SPATIAL AUDIO','ระบบเสียงสมจริง 3D Voice','พูดคุยสื่อสารในเกมได้ยินเสียงตามระยะทาง']
+            ].map(f => `
+              <div class="glass rounded-2xl p-5">
+                <div class="text-[11px] font-semibold tracking-widest text-purple-300 mb-2">${f[0]}</div>
+                <h3 class="font-bold text-white mb-1">${f[1]}</h3>
+                <p class="text-xs text-gray-400 leading-relaxed">${f[2]}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <section class="py-10">
+          <p class="text-xs font-semibold tracking-widest uppercase text-purple-400 mb-1">05 — เครื่องมือ</p>
+          <h2 class="text-3xl font-bold mb-6">ใช้งานจริงในเมือง</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <button onclick="navigate('/rules/police')" class="glass rounded-2xl p-6 text-left">
+              <h3 class="text-lg font-bold text-white mb-1">ตารางค่าปรับตำรวจ</h3>
+              <p class="text-xs text-gray-400">13 ฐานความผิด กรองตามหมวด ค้นหา และคัดลอกข้อหาได้ในคลิกเดียว</p>
+            </button>
+            <button onclick="navigate('/rules/medical')" class="glass rounded-2xl p-6 text-left">
+              <h3 class="text-lg font-bold text-white mb-1">เครื่องคิดเงินบิล รพ.</h3>
+              <p class="text-xs text-gray-400">เลือกโซน เพิ่มบริการเสริม แล้วคัดลอกบิล [SAIMAI-MD] ไปส่งในเกมได้ทันที</p>
+            </button>
+          </div>
+        </section>
+
+        <section class="py-6">
+          <div class="glass rounded-3xl p-8 text-center bg-gradient-to-br from-purple-900/25 via-[#130920] to-pink-900/20">
+            <div class="text-4xl mb-3 float-mascot inline-block">🦄</div>
+            <p class="text-xs text-purple-300 mb-3">น้องสายไหม · ทูตประชาสัมพันธ์เมืองสายไหม</p>
+            <blockquote class="text-xl sm:text-2xl font-bold text-white max-w-2xl mx-auto mb-6">“ยินดีต้อนรับสู่เมืองสายไหม! เล่นโรลเพลย์ให้สนุก สร้างสตอรี่ดีๆ เคารพเพื่อนร่วมเมือง และยึดมั่นในกติกานะคะ~”</blockquote>
+            <button onclick="navigate('/apply')" class="px-7 py-3 rounded-full bg-white text-[#090510] font-bold text-sm hover:bg-purple-100 transition">สมัคร Whitelist</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function viewRules(key) {
+      const r = DATA.rules[key] || DATA.rules.saimai;
+      const cats = ['ทั้งหมด', 'สาธารณะ', 'อาชญากรรม', 'การฟอก', 'พื้นที่สาธารณะ'];
+      const finesHtml = r.fines ? `
+        <div class="glass rounded-2xl p-5 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <div class="text-xs text-purple-300 font-semibold">01 บัญชีโทษและค่าปรับข้อหาอาชญากรรม [SAIMAI TOWN]</div>
+              <h3 class="text-xl font-bold text-white">ตารางค่าปรับตำรวจ (13 ฐานความผิด)</h3>
             </div>
-
-            <div class="mt-12 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
-                <div>© 2026 SAIMAI TOWN. All rights reserved.</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${cats.map(c => `<button onclick="fineCat='${c}';navigate('/rules/police')" class="px-3 py-1.5 rounded-full text-xs ${fineCat===c?'bg-purple-600 text-white':'bg-white/5 text-gray-300 hover:bg-white/10'}">${c}</button>`).join('')}
+            </div>
+          </div>
+          <div class="space-y-2">
+            ${r.fines.filter(f => fineCat==='ทั้งหมด' || f[2]===fineCat).map(f => `
+              <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-black/35 border border-white/10">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-purple-600/25 border border-purple-400/30 flex items-center justify-center text-xs font-bold text-purple-200">${f[0]}</span>
+                  <div>
+                    <div class="text-sm font-semibold text-white">${f[1]}</div>
+                    <div class="text-xs text-gray-400">${f[2]} · ${f[4]}</div>
+                  </div>
+                </div>
                 <div class="flex items-center gap-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>v2.4.0 Production</span>
+                  <span class="text-sm font-bold text-amber-300">${f[3]}</span>
+                  <button onclick="copyText('${f[0]} ${f[1]} (${f[3]})')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs">คัดลอก</button>
                 </div>
-            </div>
+              </div>
+            `).join('')}
+          </div>
         </div>
-    </footer>
+      ` : '';
 
-    <!-- Interactive Mouse Glow & Click Ripple -->
-    <script>
-        const glow = document.getElementById('mouse-glow');
-        document.addEventListener('mousemove', (e) => {
-            glow.style.left = e.clientX + 'px';
-            glow.style.top = e.clientY + 'px';
-        });
-        document.addEventListener('click', (e) => {
-            const wave = document.createElement('div');
-            wave.className = 'ripple-wave';
-            wave.style.left = e.clientX + 'px';
-            wave.style.top = e.clientY + 'px';
-            document.body.appendChild(wave);
-            setTimeout(() => wave.remove(), 900);
-        });
-    </script>
+      return `
+        <div class="flex flex-wrap gap-2 mb-6 text-xs">
+          ${[['saimai','SAIMAI'],['police','POLICE'],['medical','MEDICAL'],['activity','ACTIVITY']].map(t => `
+            <button onclick="navigate('/rules/${t[0]}')" class="px-3.5 py-2 rounded-full ${key===t[0]?'bg-purple-600 text-white font-semibold':'glass text-gray-300'}">${t[1]}</button>
+          `).join('')}
+        </div>
+        <div class="mb-6">
+          <div class="text-xs text-purple-300 font-semibold mb-1">${r.badge}</div>
+          <h1 class="text-3xl sm:text-4xl font-black text-white mb-2">${r.title}</h1>
+          <p class="text-sm text-gray-400">${r.desc}</p>
+        </div>
+        ${finesHtml}
+        <div class="space-y-3">
+          ${r.items.map((it, i) => `
+            <details ${i===0?'open':''} class="glass rounded-2xl p-5">
+              <summary class="cursor-pointer list-none flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-bold text-white">${it[0]}</div>
+                  <div class="text-xs text-purple-300/90 mt-0.5">${it[1]}</div>
+                </div>
+                <span class="text-purple-300 text-sm">▾</span>
+              </summary>
+              <p class="mt-3 pt-3 border-t border-white/10 text-sm text-gray-300 leading-relaxed">${it[2]}</p>
+            </details>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function viewApply() {
+      return `
+        <div class="max-w-3xl mx-auto">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <div class="text-xs font-bold tracking-widest text-purple-300 uppercase">WHITELIST · VERIFY</div>
+              <h1 class="text-3xl font-black text-white">สมัคร Whitelist</h1>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs">● Discord Verified</span>
+          </div>
+
+          <div id="cf-box" class="glass rounded-2xl p-5 mb-6 flex items-center justify-between gap-4">
+            <div>
+              <div class="font-bold text-sm text-white">saimai.work · ตรวจสอบความปลอดภัย</div>
+              <div class="text-xs text-gray-400">จำลองสถานะ Cloudflare Turnstile สำเร็จแล้ว</div>
+            </div>
+            <button onclick="toast('ตรวจสอบความปลอดภัยเรียบร้อย')" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-semibold">✓ Verified</button>
+          </div>
+
+          <div id="tilt-card" onmousemove="tiltCard(event)" onmouseleave="resetCard()" class="id-card rounded-3xl p-6 sm:p-7 shadow-2xl mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/15">
+              <div>
+                <div class="text-[11px] tracking-widest text-purple-200 uppercase">บัตรประจำตัวพลเมือง · SAIMAI TOWN CITIZEN IDENTIFICATION CARD</div>
+                <div class="text-2xl font-black tracking-wider text-white mt-0.5">SMT-212817</div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 text-xs font-bold">✓ VERIFIED</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-5 items-center">
+              <div class="sm:col-span-2 grid grid-cols-2 gap-3 text-sm">
+                <div><div class="text-[11px] text-gray-300/70">ชื่อ IC</div><div class="font-bold text-lg text-white">Hy Per</div></div>
+                <div><div class="text-[11px] text-gray-300/70">อายุ</div><div class="font-bold text-white">18 ปี</div></div>
+                <div><div class="text-[11px] text-gray-300/70">Roblox Username</div><div class="font-semibold text-purple-200">@KCVOU1_1</div></div>
+                <div><div class="text-[11px] text-gray-300/70">สถานะ</div><div class="font-semibold text-emerald-300">ผ่าน Whitelist แล้ว</div></div>
+                <div><div class="text-[11px] text-gray-300/70">วันออกบัตร</div><div class="text-xs text-gray-200">26 ส.ค. 2569</div></div>
+                <div><div class="text-[11px] text-gray-300/70">วันหมดอายุ</div><div class="text-xs text-gray-200">26 ธ.ค. 2570</div></div>
+              </div>
+              <div class="flex flex-col items-center justify-center rounded-2xl bg-black/35 border border-white/15 p-4">
+                <div class="text-5xl mb-2">🟨</div>
+                <div class="text-xs font-bold text-white">ROBLOX AVATAR</div>
+                <div class="text-[11px] text-purple-200">@KCVOU1_1</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass rounded-2xl p-6 space-y-4">
+            <h2 class="font-bold text-lg text-white">บัตรพลเมืองของคุณ</h2>
+            <p class="text-sm text-gray-300">✓ WhiteList ในกลุ่ม Roblox <span class="text-purple-300">@KCVOU1_1</span> — ถ้ายังไม่ได้ยศ ให้กดรับ Whitelist อีกครั้ง</p>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="toast('ซิงก์ Whitelist สำเร็จ (ตัวอย่าง)')" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-sm font-semibold">↻ รับ Whitelist อีกครั้ง</button>
+              <button onclick="navigate('/guide')" class="px-5 py-2.5 rounded-xl glass text-sm">วิธีเข้าเล่นเมือง →</button>
+              <button onclick="navigate('/rules/saimai')" class="px-5 py-2.5 rounded-xl glass text-sm">อ่านกฎเมือง</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function viewShop() {
+      const cats = ['ทั้งหมด', 'เซ็ตไอเทม', 'สกิน', 'ไอเทม'];
+      const rarities = ['ทั้งหมด', 'แรร์', 'อีปิก'];
+      const list = DATA.shop.filter(s =>
+        (shopCat==='ทั้งหมด' || s.cat===shopCat) &&
+        (shopRarity==='ทั้งหมด' || s.rarity===shopRarity) &&
+        (!shopQuery || s.name.toLowerCase().includes(shopQuery.toLowerCase()))
+      );
+      return `
+        <div class="mb-6">
+          <div class="text-xs font-bold tracking-widest text-purple-300 uppercase">SAIMAI SHOP</div>
+          <h1 class="text-3xl font-black text-white">ร้านค้า</h1>
+        </div>
+        <div class="glass rounded-2xl p-4 mb-6 flex flex-wrap gap-3 items-center justify-between">
+          <input value="${shopQuery}" oninput="shopQuery=this.value;navigate('/shop')" placeholder="ค้นหาสินค้า..." class="px-3.5 py-2 rounded-xl bg-black/40 border border-white/15 text-sm text-white outline-none w-full sm:w-64" />
+          <div class="flex flex-wrap gap-1.5">
+            ${cats.map(c => `<button onclick="shopCat='${c}';navigate('/shop')" class="px-3 py-1.5 rounded-full text-xs ${shopCat===c?'bg-purple-600 text-white':'bg-white/5 text-gray-300'}">${c}</button>`).join('')}
+          </div>
+          <div class="flex gap-1.5">
+            ${rarities.map(r => `<button onclick="shopRarity='${r}';navigate('/shop')" class="px-3 py-1.5 rounded-full text-xs ${shopRarity===r?'bg-pink-600 text-white':'bg-white/5 text-gray-300'}">${r}</button>`).join('')}
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          ${list.map(s => `
+            <div class="glass rounded-2xl overflow-hidden">
+              <div class="h-44 bg-gradient-to-br from-purple-700/35 via-[#180c2b] to-pink-600/30 flex flex-col items-center justify-center p-4">
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-black/40 border border-white/15 text-purple-200 mb-2">${s.rarity} · ${s.cat}</span>
+                <div class="text-xl font-black tracking-wider text-white">${s.name}</div>
+                <div class="text-xs text-gray-300 mt-1">${s.tag}</div>
+              </div>
+              <div class="p-4 flex items-center justify-between">
+                <div><span class="text-lg font-extrabold text-amber-300">${s.pts}</span> <span class="text-xs text-gray-400">point</span></div>
+                <button onclick="toast('เพิ่ม ${s.name} ในรายการ (ตัวอย่าง)')" class="px-4 py-2 rounded-xl bg-white text-[#090510] text-xs font-bold hover:bg-purple-100">ดูรายละเอียด</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function viewNews() {
+      return `
+        <div class="text-xs font-bold tracking-widest text-purple-300 uppercase mb-1">NEWS · ANNOUNCEMENTS</div>
+        <h1 class="text-3xl font-black text-white mb-6">ข่าวสารและประกาศ</h1>
+        <div class="space-y-4">
+          ${DATA.news.map(n => `
+            <article class="glass rounded-2xl p-6">
+              <div class="flex items-center gap-2 text-xs mb-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-purple-600/30 text-purple-200">${n.tag}</span>
+                <span class="text-gray-400">${n.date}</span>
+              </div>
+              <h2 class="text-xl font-bold text-white mb-2">${n.title}</h2>
+              <p class="text-sm text-gray-300">${n.body}</p>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function viewCases() {
+      return `
+        <div class="text-xs font-bold tracking-widest text-purple-300 uppercase mb-1">COURT VERDICTS</div>
+        <h1 class="text-3xl font-black text-white mb-6">คำพิพากษาคดี</h1>
+        <div class="space-y-3">
+          ${DATA.cases.map(c => `
+            <div class="glass rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="font-bold text-white">${c.id}</span>
+                  <span class="text-xs text-gray-400">${c.date}</span>
+                  ${c.tags.map(t => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-200">${t}</span>`).join('')}
+                </div>
+                <p class="text-sm text-gray-300">${c.desc}</p>
+              </div>
+              <button onclick="copyText('${c.id}')" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs">คัดลอกรหัส</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function viewGuide() {
+      return `
+        <div class="text-xs font-bold tracking-widest text-purple-300 uppercase mb-1">GUIDE</div>
+        <h1 class="text-3xl font-black text-white mb-6">คู่มือเริ่มต้นเล่นเมือง</h1>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${[
+            ['~5 วินาที','ระยะเวลาตรวจสอบ Whitelist อัตโนมัติ'],
+            ['Resident ID','รับรหัสพลเมืองทันทีหลังผ่านเงื่อนไข'],
+            ['ขั้นตอนที่ 1','อ่านกฎเมืองและทำความเข้าใจกติกา RP'],
+            ['ขั้นตอนที่ 2','เข้ากลุ่ม Roblox แล้วกรอกชื่อ IC + Username'],
+            ['ขั้นตอนที่ 3','ยืนยันตัวตน Discord และรับยศในเซิร์ฟเวอร์'],
+            ['ขั้นตอนที่ 4','กดเชื่อมต่อจากห้อง Discord เข้าเมืองได้ทันที']
+          ].map(g => `
+            <div class="glass rounded-2xl p-5">
+              <div class="text-lg font-extrabold text-purple-300 mb-1">${g[0]}</div>
+              <div class="text-sm text-gray-200">${g[1]}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function viewHelp() {
+      return `
+        <div class="text-xs font-bold tracking-widest text-purple-300 uppercase mb-1">HELP & SUPPORT CENTER</div>
+        <h1 class="text-3xl font-black text-white mb-6">ศูนย์ช่วยเหลือและบริการพลเมือง</h1>
+        <div class="space-y-3">
+          ${DATA.faqs.map((f, i) => `
+            <details ${i===0?'open':''} class="glass rounded-2xl p-5">
+              <summary class="cursor-pointer font-bold text-white">${f[0]}</summary>
+              <p class="mt-3 text-sm text-gray-300">${f[1]}</p>
+            </details>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function tiltCard(e) {
+      const card = document.getElementById('tilt-card');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      const rx = ((e.clientY - r.top) / r.height - 0.5) * -10;
+      const ry = ((e.clientX - r.left) / r.width - 0.5) * 10;
+      card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    }
+    function resetCard() {
+      const card = document.getElementById('tilt-card');
+      if (card) card.style.transform = '';
+    }
+
+    let typeTimer = null;
+    function startTypewriter() {
+      clearTimeout(typeTimer);
+      const el = document.getElementById('hero-type');
+      if (!el) return;
+      let pIdx = 0, cIdx = 0, deleting = false;
+      function step() {
+        const current = DATA.heroPhrases[pIdx];
+        cIdx += deleting ? -1 : 1;
+        el.textContent = current.slice(0, Math.max(0, cIdx));
+        let delay = deleting ? 55 : 95;
+        if (!deleting && cIdx === current.length) { deleting = true; delay = 1500; }
+        else if (deleting && cIdx === 0) { deleting = false; pIdx = (pIdx + 1) % DATA.heroPhrases.length; delay = 300; }
+        typeTimer = setTimeout(step, delay);
+      }
+      typeTimer = setTimeout(step, 1400);
+    }
+
+    const glow = document.getElementById('cursor-glow');
+    window.addEventListener('mousemove', e => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+    window.addEventListener('click', e => {
+      const r = document.createElement('div');
+      r.className = 'ripple';
+      r.style.left = e.clientX + 'px';
+      r.style.top = e.clientY + 'px';
+      document.body.appendChild(r);
+      setTimeout(() => r.remove(), 860);
+    });
+    window.addEventListener('keydown', e => {
+      if (e.key === '/') { e.preventDefault(); openSearch(); }
+      if (e.key === 'Escape') { closeSearch(); toggleDrawer(false); }
+    });
+
+    renderDrawerLinks();
+    navigate('/');
+  </script>
 </body>
 </html>
