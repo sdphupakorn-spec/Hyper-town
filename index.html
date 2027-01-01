@@ -3,676 +3,459 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HYPER TOWN — Official Red Theme Portal</title>
+  <title>HYPER TOWN — Official Portal</title>
   <style>
-    :root {
-      --bg-deep: #0b0305;
-      --bg-main: #15060a;
-      --bg-panel: #220910;
-      --bg-card: #2c0c15;
-      --bg-input: #100407;
-      --red-primary: #dc2626;
-      --red-bright: #ef4444;
-      --red-soft: #fca5a5;
-      --red-border: #6f1d2c;
-      --red-border-strong: #9f2a3f;
-      --text-main: #fff5f6;
-      --text-muted: #e2c2c8;
-      --text-dim: #b98f97;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --max-w: 1060px;
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg-deep);
-    }
-
-    body {
+    * { box-sizing: border-box; }
+    html, body {
       margin: 0;
-      min-height: 100vh;
+      padding: 0;
+      background: #140509;
+      color: #fff5f6;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-main);
-      background-image: linear-gradient(180deg, #3c0a14 0%, #16060a 40%, #0b0305 100%);
-      color: var(--text-main);
       line-height: 1.6;
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button,
-    input,
-    select {
-      font-family: inherit;
-    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
 
     .topbar {
-      background-color: #1c070c;
-      border-bottom: 1px solid var(--red-border);
+      background: #22080f;
+      border-bottom: 1px solid #741e2e;
+      padding: 12px 16px;
     }
-
     .topbar-inner {
-      max-width: var(--max-w);
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 14px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
-
     .brand {
-      font-size: 16px;
       font-weight: 900;
       letter-spacing: 0.14em;
-      color: var(--red-soft);
+      color: #ff94a4;
+      font-size: 16px;
     }
-
-    .nav-list {
+    .nav {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
-
-    .nav-btn,
-    .btn,
-    .chip {
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
       padding: 8px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--red-border-strong);
-      background-color: var(--bg-card);
-      color: var(--text-main);
+      border-radius: 10px;
+      border: 1px solid #96293d;
+      background: #310c15;
+      color: #ffffff;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
-
-    .nav-btn.active,
-    .btn.primary,
-    .chip.active {
-      background-color: var(--red-primary);
-      border-color: var(--red-soft);
-      color: #ffffff;
+    .btn.primary {
+      background: #dc2626;
+      border-color: #fca5a5;
     }
 
-    .page-wrap {
-      max-width: var(--max-w);
+    .wrap {
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 24px 16px 88px;
+      padding: 20px 16px 72px;
     }
-
     .hero {
-      padding: 44px 20px;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--red-border-strong);
-      background-color: var(--bg-panel);
-      background-image: linear-gradient(180deg, #4b0d19 0%, #20080e 100%);
+      padding: 36px 20px;
+      border-radius: 18px;
+      border: 1px solid #96293d;
+      background: #2a0a12;
       text-align: center;
     }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--red-border-strong);
-      background-color: #350d16;
-      color: var(--red-soft);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background-color: var(--red-bright);
-    }
-
     .hero h1 {
-      margin: 14px 0 10px;
-      font-size: clamp(34px, 8vw, 72px);
+      margin: 0;
+      font-size: clamp(32px, 8vw, 64px);
+      letter-spacing: 0.1em;
       line-height: 1.05;
-      letter-spacing: 0.12em;
-      font-weight: 900;
     }
-
     .hero p {
-      max-width: 620px;
-      margin: 0 auto 22px;
-      color: var(--text-muted);
-      font-size: 15px;
+      max-width: 580px;
+      margin: 12px auto 18px;
+      color: #ebd0d5;
+      font-size: 14px;
     }
-
-    .action-row {
+    .row {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
     }
 
-    .section {
-      margin-top: 28px;
-      padding: 22px;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--red-border);
-      background-color: var(--bg-panel);
+    section {
+      margin-top: 22px;
+      padding: 20px;
+      border-radius: 18px;
+      border: 1px solid #6b1b2a;
+      background: #20080e;
     }
-
-    .section.is-hidden {
-      display: none;
-    }
-
-    .section-tag {
+    .tag {
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.12em;
-      color: var(--red-soft);
+      color: #ff94a4;
+      letter-spacing: 0.08em;
     }
+    h2 { margin: 4px 0 12px; font-size: 22px; }
 
-    .section h2 {
-      margin: 4px 0 6px;
-      font-size: 24px;
-    }
-
-    .section-desc {
-      margin: 0 0 16px;
-      color: var(--text-muted);
-      font-size: 14px;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .tab-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-    }
-
-    .grid-2 {
+    .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
     }
-
     .card {
-      padding: 18px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--red-border);
-      background-color: var(--bg-card);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #5d1724;
+      background: #17060a;
     }
+    .card h3 { margin: 0 0 6px; font-size: 16px; }
+    .card p { margin: 0; font-size: 13px; color: #e2c2c8; }
 
-    .card h3 {
-      margin: 4px 0 6px;
-      font-size: 18px;
-    }
+    details { margin-top: 8px; }
+    summary { cursor: pointer; font-size: 13px; font-weight: 700; color: #fca5a5; }
 
-    .card p {
-      margin: 0;
-      color: var(--text-muted);
-      font-size: 14px;
-    }
-
-    .card-footer {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    details {
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--red-border);
-      background-color: var(--bg-main);
-    }
-
-    summary {
-      cursor: pointer;
-      color: var(--red-soft);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    details p {
-      margin-top: 8px;
-      font-size: 13px;
-    }
-
-    .stats {
-      margin-top: 16px;
+    .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 10px;
     }
-
-    .stat-box {
-      padding: 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--red-border);
-      background-color: var(--bg-main);
+    .inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
+    .inline input { flex: 1; min-width: 190px; }
 
-    .stat-box strong {
-      display: block;
-      font-size: 24px;
-      color: #ffffff;
-    }
-
-    .stat-box span {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .field-label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--red-soft);
-    }
-
-    .input {
+    input {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--red-border-strong);
-      background-color: var(--bg-input);
-      color: var(--text-main);
-      font-size: 14px;
-    }
-
-    .inline-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .inline-row .input {
-      flex: 1;
-      min-width: 200px;
-    }
-
-    .status-box {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--red-border);
-      background-color: var(--bg-main);
-      color: var(--red-soft);
-      font-size: 13px;
-    }
-
-    .profile-card {
-      margin-top: 12px;
-      padding: 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--red-soft);
-      background-color: var(--bg-card);
-      display: none;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .profile-card.show {
-      display: flex;
-    }
-
-    .profile-card img {
-      width: 68px;
-      height: 68px;
-      border-radius: 999px;
-      border: 2px solid var(--red-bright);
-      background-color: var(--bg-main);
-      object-fit: cover;
-    }
-
-    .app-list {
-      margin-top: 14px;
-      display: grid;
-      gap: 10px;
-    }
-
-    .app-item {
-      padding: 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--red-border);
-      background-color: var(--bg-card);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 14px;
-    }
-
-    .footer {
-      max-width: var(--max-w);
-      margin: 28px auto 0;
-      padding: 20px 16px 56px;
-      border-top: 1px solid var(--red-border);
-      color: var(--text-dim);
-      font-size: 13px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 20px;
-      transform: translateX(-50%);
-      padding: 10px 18px;
-      border-radius: 999px;
-      background-color: var(--red-primary);
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid #8a2436;
+      background: #0e0306;
       color: #ffffff;
-      font-size: 13px;
-      font-weight: 700;
-      display: none;
-      z-index: 90;
+      font-size: 14px;
     }
 
-    .toast.show {
-      display: block;
+    .status {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #5d1724;
+      background: #17060a;
+      color: #fca5a5;
+      font-size: 13px;
+    }
+
+    .profile {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #fca5a5;
+      background: #17060a;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .profile.show { display: flex; }
+    .profile img {
+      width: 60px;
+      height: 60px;
+      border-radius: 999px;
+      border: 2px solid #ef4444;
+      background: #2a0a12;
+    }
+
+    .list { margin-top: 10px; display: grid; gap: 8px; }
+    .item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #5d1724;
+      background: #17060a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    footer {
+      max-width: 1020px;
+      margin: 24px auto 0;
+      padding: 18px 16px 48px;
+      border-top: 1px solid #5d1724;
+      color: #c29aa2;
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#top" data-view="all">HYPER TOWN</a>
-      <nav class="nav-list" id="mainNav">
-        <a class="nav-btn active" href="#top" data-view="all">ทุกหน้า</a>
-        <a class="nav-btn" href="#rules" data-view="rules">กฎ</a>
-        <a class="nav-btn" href="#steps" data-view="steps">ขั้นตอน</a>
-        <a class="nav-btn" href="#tools" data-view="tools">เครื่องมือ</a>
-        <a class="nav-btn" href="#roblox-verify" data-view="roblox-verify">ยืนยันตัวตน</a>
-        <a class="nav-btn" href="#apply" data-view="apply">สมัคร</a>
+      <a class="brand" href="#top">HYPER TOWN</a>
+      <nav class="nav">
+        <a class="btn" href="#rules">กฎ</a>
+        <a class="btn" href="#steps">ขั้นตอน</a>
+        <a class="btn" href="#tools">เครื่องมือ</a>
+        <a class="btn" href="#roblox-verify">ยืนยันตัวตน</a>
+        <a class="btn primary" href="#apply">สมัคร</a>
       </nav>
     </div>
   </header>
 
-  <main class="page-wrap" id="top">
-    <section class="hero">
-      <div class="status-pill">
-        <span class="status-dot"></span>
-        <span>OFFICIAL RED THEME HUB</span>
-      </div>
+  <main class="wrap" id="top">
+    <div class="hero">
       <h1>HYPER TOWN</h1>
-      <p>รวมทุกหน้าของเมืองในไฟล์เดียว โทนแดงเข้ม ครบทั้งกฎระเบียบ ขั้นตอนเข้าเมือง เครื่องมือ คำนวณค่าปรับ ยืนยันตัวตน Roblox และใบสมัคร</p>
-      <div class="action-row">
-        <a class="btn primary" href="#apply" data-view="apply">สมัคร Whitelist</a>
-        <a class="btn" href="#roblox-verify" data-view="roblox-verify">ยืนยัน Roblox</a>
-        <a class="btn" href="#rules" data-view="rules">อ่านกฎ</a>
-        <a class="btn" href="#tools" data-view="tools">เครื่องมือ</a>
+      <p>รวมทุกหน้าของเมืองในไฟล์เดียว โทนแดงเข้ม ครบทั้งกฎระเบียบ ขั้นตอน เครื่องมือ ยืนยันตัวตน Roblox และใบสมัคร</p>
+      <div class="row">
+        <a class="btn primary" href="#apply">สมัคร Whitelist</a>
+        <a class="btn" href="#roblox-verify">ยืนยัน Roblox</a>
+        <a class="btn" href="#rules">อ่านกฎ</a>
+      </div>
+    </div>
+
+    <section id="rules">
+      <div class="tag">01 — กฎระเบียบ</div>
+      <h2>กฎของเมือง</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>กฎทั่วไป</h3>
+          <p>มารยาทในเมืองและการเคารพผู้เล่น</p>
+          <details><summary>ดูรายละเอียด</summary><p>ห้าม RDM, VDM, Metagaming และ Combat Logging</p></details>
+        </div>
+        <div class="card">
+          <h3>กฎหน่วยงาน</h3>
+          <p>ขั้นตอนปฏิบัติงานและวิทยุสื่อสาร</p>
+          <details><summary>ดูรายละเอียด</summary><p>ปฏิบัติตามคำสั่งหัวหน้าชุดและบันทึกเหตุการณ์</p></details>
+        </div>
+        <div class="card">
+          <h3>กฎกิจกรรม</h3>
+          <p>กติกาเข้าร่วมและรับรางวัล</p>
+          <details><summary>ดูรายละเอียด</summary><p>ลงทะเบียนก่อนเวลาและงดก่อกวนผู้จัดงาน</p></details>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="rules">
-      <div class="section-tag">01 — กฎและหมวดหมู่</div>
-      <h2>กฎระเบียบของเมือง</h2>
-      <p class="section-desc">กรองดูตามหมวดหรือกดดูรายละเอียดแต่ละข้อได้ทันที</p>
-      <div class="toolbar">
-        <div class="tab-group" id="ruleTabs">
-          <button type="button" class="chip active" data-filter="all">ทั้งหมด</button>
-          <button type="button" class="chip" data-filter="core">กฎหลัก</button>
-          <button type="button" class="chip" data-filter="faction">หน่วยงาน</button>
-          <button type="button" class="chip" data-filter="event">กิจกรรม</button>
-        </div>
-        <button type="button" class="chip" id="copyRuleSummary">คัดลอกสรุปกฎ</button>
-      </div>
-      <div class="grid-3" id="ruleGrid">
-        <article class="card" data-category="core">
-          <div>
-            <span class="section-tag">กฎหลัก</span>
-            <h3>กฎทั่วไป</h3>
-            <p>มารยาทในเมือง การใช้เสียง และการเคารพผู้เล่นอื่น</p>
-          </div>
-          <details>
-            <summary>ดูรายละเอียด</summary>
-            <p>ห้าม RDM, VDM, Metagaming, Combat Logging และห้ามใช้ถ้อยคำไม่เหมาะสมในทุกช่องทาง</p>
-          </details>
-          <div class="card-footer">
-            <button type="button" class="chip" data-copy="กฎทั่วไป HYPER TOWN: ห้าม RDM/VDM/Metagaming">คัดลอก</button>
-          </div>
-        </article>
-        <article class="card" data-category="faction">
-          <div>
-            <span class="section-tag">หน่วยงาน</span>
-            <h3>กฎหน่วยงาน</h3>
-            <p>ระเบียบปฏิบัติหน้าที่ วิทยุสื่อสาร และขอบเขตอำนาจ</p>
-          </div>
-          <details>
-            <summary>ดูรายละเอียด</summary>
-            <p>ปฏิบัติตามคำสั่งหัวหน้าชุด แต่งกายถูกต้อง และบันทึกเหตุการณ์สำคัญทุกครั้ง</p>
-          </details>
-          <div class="card-footer">
-            <button type="button" class="chip" data-copy="กฎหน่วยงาน HYPER TOWN: ปฏิบัติตามคำสั่งหัวหน้าชุด">คัดลอก</button>
-          </div>
-        </article>
-        <article class="card" data-category="event">
-          <div>
-            <span class="section-tag">กิจกรรม</span>
-            <h3>กฎกิจกรรม</h3>
-            <p>กติกาเข้าร่วมอีเวนต์ การแข่งขัน และการรับรางวัล</p>
-          </div>
-          <details>
-            <summary>ดูรายละเอียด</summary>
-            <p>ลงทะเบียนให้ทันเวลา งดก่อกวนผู้จัดงาน และเคารพคำตัดสินของทีมงาน</p>
-          </details>
-          <div class="card-footer">
-            <button type="button" class="chip" data-copy="กฎกิจกรรม HYPER TOWN: ลงทะเบียนก่อนเริ่มเวลา">คัดลอก</button>
-          </div>
-        </article>
-      </div>
-      <div class="stats">
-        <div class="stat-box"><strong id="statRules">3</strong><span>หมวดกฎที่แสดง</span></div>
-        <div class="stat-box"><strong>3</strong><span>ขั้นตอนเข้าเมือง</span></div>
-        <div class="stat-box"><strong>3</strong><span>เครื่องมือใช้งาน</span></div>
-        <div class="stat-box"><strong id="statApps">0</strong><span>ใบสมัครที่บันทึก</span></div>
+    <section id="steps">
+      <div class="tag">02 — เริ่มต้นใช้งาน</div>
+      <h2>3 ขั้นตอนเข้าเมือง</h2>
+      <div class="grid">
+        <div class="card"><h3>01 อ่านกฎ</h3><p>เตรียมชื่อ Roblox, ชื่อ IC และ Discord</p></div>
+        <div class="card"><h3>02 ยืนยันตัวตน</h3><p>ตรวจสอบชื่อผู้ใช้ Roblox ในหมวดถัดไป</p></div>
+        <div class="card"><h3>03 ส่งใบสมัคร</h3><p>กรอกฟอร์มแล้วบันทึกเก็บไว้ในเครื่อง</p></div>
       </div>
     </section>
 
-    <section class="section" id="steps">
-      <div class="section-tag">02 — เริ่มต้นใช้งาน</div>
-      <h2>ครบใน 3 ขั้นตอน</h2>
-      <p class="section-desc">ทำตามลำดับนี้ก่อนส่งใบสมัครเข้าเมือง</p>
-      <div class="grid-3">
+    <section id="tools">
+      <div class="tag">03 — เครื่องมือ</div>
+      <h2>ตัวช่วยใช้งาน</h2>
+      <div class="grid">
         <div class="card">
-          <div>
-            <span class="section-tag">STEP 01</span>
-            <h3>อ่านกฎและเตรียมข้อมูล</h3>
-            <p>ตรวจสอบกฎทุกหมวด เตรียมชื่อ Roblox, ชื่อ IC และ Discord Username</p>
+          <h3>คัดลอกคำสั่ง</h3>
+          <p>กดปุ่มเพื่อคัดลอกคำสั่งใช้งานไว</p>
+          <div class="row" style="justify-content:flex-start;margin-top:8px;">
+            <button type="button" class="btn" data-copy="/me ตรวจสอบข้อมูลเรียบร้อย">/me</button>
+            <button type="button" class="btn" data-copy="/do พบเอกสารยืนยันตัวตน">/do</button>
           </div>
         </div>
         <div class="card">
-          <div>
-            <span class="section-tag">STEP 02</span>
-            <h3>ยืนยันตัวตน Roblox</h3>
-            <p>ไปที่หมวด 04 กรอกชื่อผู้ใช้เพื่อตรวจสอบและคัดลอกผลลัพธ์</p>
+          <h3>คำนวณค่าปรับ</h3>
+          <div class="form-grid" style="margin-top:8px;">
+            <input type="number" id="fineBase" value="500" min="0" />
+            <input type="number" id="fineQty" value="1" min="1" />
           </div>
+          <div class="status" id="fineOut">รวมค่าปรับ: 500</div>
         </div>
         <div class="card">
-          <div>
-            <span class="section-tag">STEP 03</span>
-            <h3>กรอกใบสมัคร</h3>
-            <p>กรอกข้อมูลในหมวด 05 แล้วกดบันทึกเพื่อเก็บไว้ในเครื่อง</p>
+          <h3>ลิงก์พอร์ทัล</h3>
+          <p>คัดลอกลิงก์หน้าเว็บส่งให้เพื่อนหรือทีมงาน</p>
+          <div class="row" style="justify-content:flex-start;margin-top:8px;">
+            <button type="button" class="btn primary" id="copyLinkBtn">คัดลอกลิงก์</button>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="tools">
-      <div class="section-tag">03 — เครื่องมือ</div>
-      <h2>ตัวช่วยใช้งานประจำวัน</h2>
-      <p class="section-desc">คัดลอกคำสั่งไว คำนวณค่าปรับ และแชร์ลิงก์หน้าเว็บ</p>
-      <div class="grid-3">
-        <div class="card">
-          <div>
-            <span class="section-tag">คำสั่งไว</span>
-            <h3>คัดลอกคำสั่ง RP</h3>
-            <p>กดปุ่มเพื่อคัดลอกข้อความใช้งานทันที</p>
-          </div>
-          <div class="card-footer">
-            <button type="button" class="chip" data-copy="/me ตรวจสอบข้อมูลเรียบร้อย">/me</button>
-            <button type="button" class="chip" data-copy="/do พบเอกสารยืนยันตัวตน">/do</button>
-            <button type="button" class="chip" data-copy="/ooc ขออภัยครับ">/ooc</button>
-          </div>
-        </div>
-        <div class="card">
-          <div>
-            <span class="section-tag">คำนวณ</span>
-            <h3>คำนวณค่าปรับ</h3>
-            <div class="grid-2" style="margin-top:8px;">
-              <div>
-                <label class="field-label" for="fineBase">ฐานค่าปรับ</label>
-                <input class="input" type="number" id="fineBase" value="500" min="0" />
-              </div>
-              <div>
-                <label class="field-label" for="fineQty">จำนวนกระทง</label>
-                <input class="input" type="number" id="fineQty" value="1" min="1" />
-              </div>
-            </div>
-          </div>
-          <div class="status-box" id="fineTotal">รวมค่าปรับ: 500</div>
-        </div>
-        <div class="card">
-          <div>
-            <span class="section-tag">แชร์</span>
-            <h3>ลิงก์พอร์ทัล</h3>
-            <p>คัดลอกลิงก์ HYPER TOWN ส่งให้เพื่อนหรือทีมงาน</p>
-          </div>
-          <div class="card-footer">
-            <button type="button" class="btn primary" id="copyPageUrl">คัดลอกลิงก์</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="roblox-verify">
-      <div class="section-tag">04 — ยืนยันตัวตน</div>
+    <section id="roblox-verify">
+      <div class="tag">04 — ยืนยันตัวตน</div>
       <h2>ตรวจสอบชื่อ Roblox</h2>
-      <p class="section-desc">ดึงข้อมูลจาก API หากเปิดบน GitHub Pages แล้วติด CORS จะสลับไปใช้รูป SVG โทนแดงสำรองอัตโนมัติ</p>
-      <div class="inline-row">
-        <input class="input" type="text" id="rbxInput" placeholder="กรอกชื่อ Roblox (เช่น Builderman)" />
-        <button type="button" class="btn primary" id="rbxCheckBtn">ตรวจสอบ</button>
-        <button type="button" class="btn" id="rbxCopyBtn">คัดลอกผล</button>
+      <div class="inline">
+        <input type="text" id="rbxName" placeholder="กรอกชื่อ Roblox (เช่น Builderman)" />
+        <button type="button" class="btn primary" id="rbxBtn">ตรวจสอบ</button>
       </div>
-      <div class="status-box" id="rbxStatus">ยังไม่ได้ตรวจสอบชื่อผู้ใช้</div>
-      <div class="profile-card" id="rbxProfileCard">
-        <img id="rbxAvatar" alt="Roblox Avatar" />
-        <div style="flex:1;min-width:180px;">
-          <div id="rbxDisplay" style="font-size:18px;font-weight:800;">-</div>
-          <div id="rbxMeta" style="font-size:13px;color:var(--text-muted);">@username • ID: -</div>
+      <div class="status" id="rbxStatus">ยังไม่ได้ตรวจสอบชื่อผู้ใช้</div>
+      <div class="profile" id="rbxCard">
+        <img id="rbxImg" alt="Roblox Avatar" />
+        <div>
+          <div id="rbxDisplay" style="font-weight:800;">-</div>
+          <div id="rbxSub" style="font-size:12px;color:#e2c2c8;">@username • ID: -</div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="apply">
-      <div class="section-tag">05 — ใบสมัคร</div>
+    <section id="apply">
+      <div class="tag">05 — ใบสมัคร</div>
       <h2>สมัคร HYPER TOWN</h2>
-      <p class="section-desc">เอาช่องเรื่องราวตัวละครออกแล้ว เหลือเฉพาะข้อมูลจำเป็น</p>
       <form id="applyForm">
-        <div class="grid-2">
-          <div>
-            <label class="field-label" for="fRbx">ชื่อ Roblox</label>
-            <input class="input" type="text" id="fRbx" required placeholder="เช่น Builderman" />
-          </div>
-          <div>
-            <label class="field-label" for="fIc">ชื่อ IC</label>
-            <input class="input" type="text" id="fIc" required placeholder="ชื่อตัวละครในเมือง" />
-          </div>
-          <div>
-            <label class="field-label" for="fAge">อายุ IC</label>
-            <input class="input" type="number" id="fAge" required min="18" max="99" placeholder="18-99" />
-          </div>
-          <div>
-            <label class="field-label" for="fDc">Discord Username</label>
-            <input class="input" type="text" id="fDc" required placeholder="เช่น username" />
-          </div>
+        <div class="form-grid">
+          <input type="text" id="aRbx" required placeholder="ชื่อ Roblox" />
+          <input type="text" id="aIc" required placeholder="ชื่อ IC" />
+          <input type="number" id="aAge" required min="18" max="99" placeholder="อายุ IC" />
+          <input type="text" id="aDc" required placeholder="Discord Username" />
         </div>
-        <div class="inline-row" style="margin-top:14px;">
+        <div class="row" style="justify-content:flex-start;margin-top:12px;">
           <button type="submit" class="btn primary">บันทึกใบสมัคร</button>
-          <button type="button" class="btn" id="clearAppsBtn">ล้างทั้งหมด</button>
+          <button type="button" class="btn" id="clearBtn">ล้างทั้งหมด</button>
         </div>
       </form>
-      <div class="status-box" id="applyStatus">พร้อมรับใบสมัคร</div>
-      <div class="app-list" id="appList"></div>
+      <div class="status" id="aStatus">พร้อมรับใบสมัคร</div>
+      <div class="list" id="appList"></div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer>
     <span>HYPER TOWN — Red Theme Roleplay Portal</span>
-    <span>รวมทุกหน้าใน index.html</span>
+    <span>index.html</span>
   </footer>
-
-  <div class="toast" id="toast">คัดลอกแล้ว</div>
 
   <script>
     (function () {
-      "use strict";
-
-      var STORAGE_KEY = "hypertown_red_v500";
-      var memApps = [];
-      var lastRbx = "";
-      var toastTimer = null;
-
-      var FALLBACK_AVATAR =
+      var FALLBACK_IMG =
         "data:image/svg+xml;utf8," +
         encodeURIComponent(
-          '<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144">' +
-            '<rect width="144" height="144" rx="72" fill="#360f18"/>' +
-            '<circle cx="72" cy="54" r="24" fill="#fca5a5"/>' +
-            '<path d="M26 128c7-25 27-38 46-38s39 13 46 38" fill="#dc2626"/>' +
-          "</svg>"
+          '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" rx="60" fill="#360f18"/><circle cx="60" cy="46" r="20" fill="#fca5a5"/><path d="M24 106c6-20 22-32 36-32s30 12 36 32" fill="#dc2626"/></svg>'
         );
 
-      function showToast(msg) {
-        var el = document.getElementById("toast");
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.add("show");
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          el.classList.remove("show");
-        }, 1800);
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
       }
 
-      function copyText(text, msg)
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var t = btn.getAttribute("data-copy") || "";
+          copyText(t);
+          alert("คัดลอกแล้ว: " + t);
+        });
+      });
+
+      document.getElementById("copyLinkBtn").addEventListener("click", function () {
+        copyText(location.href);
+        alert("คัดลอกลิงก์แล้ว");
+      });
+
+      function calcFine() {
+        var b = Number(document.getElementById("fineBase").value || 0);
+        var q = Number(document.getElementById("fineQty").value || 0);
+        document.getElementById("fineOut").textContent = "รวมค่าปรับ: " + (b * q).toLocaleString();
+      }
+      document.getElementById("fineBase").addEventListener("input", calcFine);
+      document.getElementById("fineQty").addEventListener("input", calcFine);
+
+      var rbxImg = document.getElementById("rbxImg");
+      rbxImg.src = FALLBACK_IMG;
+
+      document.getElementById("rbxBtn").addEventListener("click", function () {
+        var name = document.getElementById("rbxName").value.trim();
+        var st = document.getElementById("rbxStatus");
+        var card = document.getElementById("rbxCard");
+        if (!/^[A-Za-z0-9_]{3,20}$/.test(name)) {
+          card.classList.remove("show");
+          st.textContent = "รูปแบบชื่อไม่ถูกต้อง (A-Z, 0-9, _ ยาว 3-20 ตัว)";
+          return;
+        }
+        st.textContent = "กำลังตรวจสอบ...";
+        fetch("https://users.roblox.com/v1/usernames/users", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ usernames: [name], excludeBannedUsers: false })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            var u = j && j.data && j.data[0];
+            if (!u) {
+              card.classList.remove("show");
+              st.textContent = "ไม่พบบัญชี Roblox ชื่อนี้";
+              return;
+            }
+            return fetch("https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=" + u.id + "&size=150x150&format=Png&isCircular=false")
+              .then(function (tr) { return tr.json(); })
+              .then(function (tj) {
+                rbxImg.src = (tj && tj.data && tj.data[0] && tj.data[0].imageUrl) || FALLBACK_IMG;
+                document.getElementById("rbxDisplay").textContent = u.displayName || u.name;
+                document.getElementById("rbxSub").textContent = "@" + u.name + " • ID: " + u.id;
+                card.classList.add("show");
+                st.textContent = "ดึงข้อมูลโปรไฟล์สำเร็จ";
+              });
+          })
+          .catch(function () {
+            rbxImg.src = FALLBACK_IMG;
+            document.getElementById("rbxDisplay").textContent = name;
+            document.getElementById("rbxSub").textContent = "@" + name + " • โหมดสำรอง (ติด CORS)";
+            card.classList.add("show");
+            st.textContent = "ยืนยันชื่อแล้ว (ใช้รูปสำรองแทน)";
+          });
+      });
+
+      var KEY = "hypertown_apps_clean_v1";
+      var mem = [];
+      function loadApps() {
+        try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (_) { return mem; }
+      }
+      function saveApps(arr) {
+        mem = arr.slice(0, 20);
+        try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (_) {}
+      }
+      function renderApps() {
+        var arr = loadApps();
+        document.getElementById("appList").innerHTML = arr.map(function (x, i) {
+          return '<div class="item"><span><strong>' + x.ic + '</strong> (' + x.age + ') • ' + x.rbx + ' • ' + x.dc + '</span>' +
+            '<button type="button" class="btn" onclick="delApp(' + i + ')">ลบ</button></div>';
+        }).join("");
+      }
+      window.delApp = function (i) {
+        var a = loadApps();
+        a.splice(i, 1);
+        saveApps(a);
+        renderApps();
+      };
+      document.getElementById("applyForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var a = loadApps();
+        a.unshift({
+          rbx: document.getElementById("aRbx").value.trim(),
+          ic: document.getElementById("aIc").value.trim(),
+          age: document.getElementById("aAge").value.trim(),
+          dc: document.getElementById("aDc").value.trim()
+        });
+        saveApps(a);
+        document.getElementById("aStatus").textContent = "บันทึกใบสมัครเรียบร้อยแล้ว";
+        e.target.reset();
+        renderApps();
+      });
+      document.getElementById("clearBtn").addEventListener("click", function () {
+        mem = [];
+        try { localStorage.removeItem(KEY); } catch (_) {}
+        document.getElementById("aStatus").textContent = "ล้างใบสมัครทั้งหมดแล้ว";
+        renderApps();
+      });
+      renderApps();
+    })();
+  </script>
+</body>
+</html>
