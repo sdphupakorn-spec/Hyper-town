@@ -373,28 +373,21 @@
 
       function fetchRobloxUser(name) {
         var payload = JSON.stringify({ usernames: [name], excludeBannedUsers: false });
-        var endpoints = [
-          {
-            url: "https://users.roblox.com/v1/usernames/users",
-            opts: { method: "POST", headers: { "Content-Type": "application/json" }, body: payload },
-            parse: function (j) { return j && j.data && j.data[0]; }
-          },
-          {
-            url: "https://api.allorigins.win/raw?url=" + encodeURIComponent("https://users.roblox.com/v1/usernames/users"),
-            opts: { method: "POST", headers: { "Content-Type": "application/json" }, body: payload },
-            parse: function (j) { return j && j.data && j.data[0]; }
-          }
+        var urls = [
+          "https://users.roproxy.com/v1/usernames/users",
+          "https://users.roblox.com/v1/usernames/users",
+          "https://api.allorigins.win/raw?url=" + encodeURIComponent("https://users.roblox.com/v1/usernames/users")
         ];
-
-        return endpoints.reduce(function (chain, ep) {
+        return urls.reduce(function (chain, url) {
           return chain.catch(function () {
-            return fetch(ep.url, ep.opts)
-              .then(function (r) {
-                if (!r.ok) throw new Error("bad status");
-                return r.json();
-              })
+            return fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: payload
+            })
+              .then(function (r) { if (!r.ok) throw new Error("bad"); return r.json(); })
               .then(function (j) {
-                var u = ep.parse(j);
+                var u = j && j.data && j.data[0];
                 if (!u) throw new Error("not found");
                 return u;
               });
@@ -403,23 +396,28 @@
       }
 
       function fetchRobloxAvatar(userId) {
-        var rawThumb =
+        var raw =
           "https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=" +
           encodeURIComponent(userId) +
           "&size=150x150&format=Png&isCircular=false";
-        var proxyThumb = "https://api.allorigins.win/raw?url=" + encodeURIComponent(rawThumb);
-
-        return fetch(rawThumb)
-          .then(function (r) { if (!r.ok) throw new Error("cors"); return r.json(); })
-          .catch(function () {
-            return fetch(proxyThumb).then(function (r) { return r.json(); });
-          })
-          .then(function (tj) {
-            return (tj && tj.data && tj.data[0] && tj.data[0].imageUrl) || FALLBACK_IMG;
-          })
-          .catch(function () {
-            return FALLBACK_IMG;
+        var urls = [
+          "https://thumbnails.roproxy.com/v1/users/avatar-headshot?userIds=" +
+            encodeURIComponent(userId) +
+            "&size=150x150&format=Png&isCircular=false",
+          raw,
+          "https://api.allorigins.win/raw?url=" + encodeURIComponent(raw)
+        ];
+        return urls.reduce(function (chain, url) {
+          return chain.catch(function () {
+            return fetch(url)
+              .then(function (r) { if (!r.ok) throw new Error("bad"); return r.json(); })
+              .then(function (tj) {
+                var img = tj && tj.data && tj.data[0] && tj.data[0].imageUrl;
+                if (!img) throw new Error("no img");
+                return img;
+              });
           });
+        }, Promise.reject(new Error("fallback")));
       }
 
       document.getElementById("rbxBtn").addEventListener("click", function () {
@@ -434,14 +432,22 @@
         st.textContent = "กำลังตรวจสอบโปรไฟล์ Roblox...";
         fetchRobloxUser(name)
           .then(function (u) {
-            return fetchRobloxAvatar(u.id).then(function (imgUrl) {
-              rbxImg.onerror = function () { rbxImg.onerror = null; rbxImg.src = FALLBACK_IMG; };
-              rbxImg.src = imgUrl;
-              document.getElementById("rbxDisplay").textContent = u.displayName || u.name;
-              document.getElementById("rbxSub").textContent = "@" + u.name + " • ID: " + u.id;
-              card.classList.add("show");
-              st.textContent = "ดึงข้อมูลและรูปโปรไฟล์ Roblox สำเร็จ";
-            });
+            return fetchRobloxAvatar(u.id)
+              .then(function (imgUrl) {
+                rbxImg.onerror = function () { rbxImg.onerror = null; rbxImg.src = FALLBACK_IMG; };
+                rbxImg.src = imgUrl;
+                document.getElementById("rbxDisplay").textContent = u.displayName || u.name;
+                document.getElementById("rbxSub").textContent = "@" + u.name + " • ID: " + u.id;
+                card.classList.add("show");
+                st.textContent = "ดึงข้อมูลและรูปโปรไฟล์ Roblox สำเร็จ";
+              })
+              .catch(function () {
+                rbxImg.src = FALLBACK_IMG;
+                document.getElementById("rbxDisplay").textContent = u.displayName || u.name;
+                document.getElementById("rbxSub").textContent = "@" + u.name + " • ID: " + u.id + " (ใช้รูปสำรอง)";
+                card.classList.add("show");
+                st.textContent = "พบโปรไฟล์แล้ว (ดึงรูปไม่ได้ ใช้รูปสำรองแทน)";
+              });
           })
           .catch(function () {
             rbxImg.src = FALLBACK_IMG;
