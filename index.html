@@ -13,110 +13,152 @@
       background: radial-gradient(circle at 50% 0%, #2a1442 0%, #0d0d14 45%, #07070b 100%);
       color: #f5f5fa;
       line-height: 1.55;
+      overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
     .topbar {
       position: sticky; top: 0; z-index: 30;
       backdrop-filter: blur(12px);
-      background: rgba(10, 10, 16, 0.78);
+      background: rgba(10, 10, 16, 0.84);
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
     .topbar-inner {
       max-width: 1040px; margin: 0 auto; padding: 12px 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap;
     }
-    .brand { font-weight: 800; letter-spacing: .12em; font-size: 14px; }
-    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .brand { font-weight: 900; letter-spacing: .12em; font-size: 14px; }
+    .nav-links { display: flex; gap: 12px; font-size: 13px; color: #c8c8d8; flex-wrap: wrap; }
+    .nav-links a:hover { color: #fff; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .icon-btn {
-      border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06);
-      color: #fff; border-radius: 999px; padding: 7px 12px; font-size: 13px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06);
+      color: #fff; border-radius: 999px; padding: 7px 12px; font-size: 12px; cursor: pointer;
     }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 16px 80px; }
+    .icon-btn:hover { border-color: #c4b5fd; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 16px 88px; }
     .hero {
-      text-align: center; padding: 56px 18px 44px;
-      border-radius: 24px; border: 1px solid rgba(255,255,255,0.1);
-      background: linear-gradient(180deg, rgba(124,58,237,0.18), rgba(14,14,22,0.75));
+      text-align: center; padding: 54px 18px 44px;
+      border-radius: 24px; border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(180deg, rgba(124,58,237,0.22), rgba(14,14,22,0.82));
     }
     .hero h1 {
-      margin: 0; font-size: clamp(38px, 9vw, 84px); line-height: .96;
+      margin: 0; font-size: clamp(36px, 8.5vw, 80px); line-height: .98;
       letter-spacing: .14em; font-weight: 900;
     }
     .pill {
-      display: inline-flex; align-items: center; gap: 8px; margin-top: 18px;
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 16px;
       padding: 6px 14px; border-radius: 999px; font-size: 12px; letter-spacing: .08em;
-      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
     }
     .dot { width: 8px; height: 8px; border-radius: 999px; background: #34d399; }
-    .hero p { max-width: 560px; margin: 14px auto 22px; color: #c8c8d8; font-size: 15px; }
+    .hero p { max-width: 580px; margin: 14px auto 22px; color: #d0d0e0; font-size: 15px; }
     .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
     .btn {
       padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 14px;
-      border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.08);
       color: #fff; cursor: pointer;
     }
     .btn.primary { background: #ffffff; color: #0c0c12; border-color: #ffffff; }
-    .sec { margin-top: 44px; }
+    .sec { margin-top: 44px; scroll-margin-top: 76px; }
     .sec-tag { font-size: 12px; letter-spacing: .12em; color: #c4b5fd; font-weight: 700; }
     .sec h2 { margin: 4px 0 6px; font-size: 26px; }
-    .sec-sub { margin: 0 0 18px; color: #a7a7bc; font-size: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .sec-sub { margin: 0 0 16px; color: #a7a7bc; font-size: 14px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04); color: #d2d2e2; font-size: 13px; cursor: pointer;
+    }
+    .tab.active { background: #fff; color: #0d0d14; border-color: #fff; font-weight: 700; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
     .card {
       padding: 18px; border-radius: 18px;
-      background: rgba(18, 18, 28, 0.85); border: 1px solid rgba(255,255,255,0.09);
+      background: rgba(18, 18, 28, 0.88); border: 1px solid rgba(255,255,255,0.1);
+      display: flex; flex-direction: column; justify-content: space-between;
     }
     .card h3 { margin: 6px 0 6px; font-size: 17px; }
-    .card p { margin: 0 0 12px; font-size: 13px; color: #b6b6ca; }
+    .card p { margin: 0 0 12px; font-size: 13px; color: #b8b8cc; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .link-sm { font-size: 13px; font-weight: 700; color: #ddd6fe; cursor: pointer; background: none; border: none; padding: 0; }
     .stats {
       margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;
     }
-    .stat { padding: 14px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
+    .stat { padding: 14px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); }
     .stat strong { display: block; font-size: 22px; }
     .stat span { font-size: 12px; color: #a7a7bc; }
-    .search-box {
+    .verify-box {
+      padding: 20px; border-radius: 20px;
+      background: rgba(18, 18, 28, 0.92); border: 1px solid rgba(196,181,253,0.25);
+      display: grid; gap: 12px;
+    }
+    .verify-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .verify-row input {
+      flex: 1; min-width: 210px; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.16); background: #0b0b12; color: #fff; font-size: 14px;
+    }
+    .verify-result {
+      padding: 12px 14px; border-radius: 12px; font-size: 13px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #d8d8e8;
+    }
+    .saved-list { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .saved-item {
+      padding: 12px 14px; border-radius: 12px; font-size: 13px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09);
+      display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap;
+    }
+    .search-box, .modal {
       position: fixed; inset: 0; z-index: 60; display: none;
-      background: rgba(0,0,0,0.72); padding: 24px 16px; align-items: flex-start; justify-content: center;
+      background: rgba(0,0,0,0.75); padding: 16px; justify-content: center;
     }
-    .search-box.open { display: flex; }
-    .search-panel {
-      width: 100%; max-width: 540px; margin-top: 40px; padding: 16px;
-      border-radius: 18px; background: #14141f; border: 1px solid rgba(255,255,255,0.16);
-    }
-    .search-panel input {
-      width: 100%; padding: 12px 14px; border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.18); background: #0b0b12; color: #fff; font-size: 15px;
-    }
-    .results { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; max-height: 280px; overflow: auto; }
-    .res-item {
-      padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.05);
-      font-size: 14px; display: flex; justify-content: space-between;
-    }
-    .modal {
-      position: fixed; inset: 0; z-index: 60; display: none;
-      background: rgba(0,0,0,0.75); padding: 16px; align-items: center; justify-content: center;
-    }
-    .modal.open { display: flex; }
-    .modal-box {
-      width: 100%; max-width: 440px; padding: 20px; border-radius: 18px;
-      background: #14141f; border: 1px solid rgba(255,255,255,0.16); position: relative;
+    .search-box { align-items: flex-start; padding-top: 48px; }
+    .modal { align-items: center; }
+    .search-box.open, .modal.open { display: flex; }
+    .search-panel, .modal-box {
+      width: 100%; max-width: 520px; padding: 20px; border-radius: 18px;
+      background: #14141f; border: 1px solid rgba(255,255,255,0.18); position: relative;
+      max-height: 88vh; overflow: auto;
     }
     .x {
       position: absolute; top: 12px; right: 12px; width: 32px; height: 32px;
       border-radius: 9px; border: none; background: rgba(255,255,255,0.1); color: #fff; cursor: pointer;
     }
-    .modal-box input, .modal-box textarea {
+    .search-panel input, .modal-box input, .modal-box textarea, .modal-box select {
       width: 100%; padding: 11px 12px; margin-bottom: 10px; border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.15); background: #0b0b12; color: #fff; font-size: 14px;
+      border: 1px solid rgba(255,255,255,0.16); background: #0b0b12; color: #fff; font-size: 14px;
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .results { display: flex; flex-direction: column; gap: 6px; }
+    .res-item {
+      padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.06);
+      font-size: 14px; display: flex; justify-content: space-between;
     }
     .ok { display: none; margin-top: 8px; color: #34d399; font-size: 13px; }
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(20px);
+      opacity: 0; pointer-events: none; z-index: 80; transition: .2s;
+      background: #fff; color: #0c0c12; padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 13px;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    footer {
+      max-width: 1040px; margin: 48px auto 0; padding: 20px 16px 48px;
+      border-top: 1px solid rgba(255,255,255,0.08); color: #9a9ab0; font-size: 13px;
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top">HYPER TOWN</a>
+      <nav class="nav-links">
+        <a href="#rules">กฎ</a>
+        <a href="#steps">ขั้นตอน</a>
+        <a href="#tools">เครื่องมือ</a>
+        <a href="#roblox-verify">ยืนยันตัวตน</a>
+      </nav>
       <div class="nav-actions">
         <button type="button" class="icon-btn" id="openSearch">ค้นหา (⌘K / /)</button>
+        <button type="button" class="icon-btn" id="copyUrlBtn">คัดลอกลิงก์</button>
         <button type="button" class="icon-btn" id="openApply">สมัคร</button>
       </div>
     </div>
@@ -126,9 +168,10 @@
     <section class="hero">
       <h1>HYPER TOWN</h1>
       <div class="pill"><span class="dot"></span> OFFICIAL ROLEPLAY HUB</div>
-      <p>รวมกฎ กติกา ขั้นตอนเริ่มต้น ข่าวประกาศ และเครื่องมือในหน้าเดียว</p>
+      <p>รวมกฎ กติกา ขั้นตอนเริ่มต้น เครื่องมือ และระบบยืนยันตัวตนของ HYPER TOWN ในหน้าเดียว</p>
       <div class="cta-row">
-        <button type="button" class="btn primary" id="heroApply">เริ่มต้นสมัคร</button>
+        <button type="button" class="btn primary" id="heroApply">สมัคร Whitelist</button>
+        <a class="btn" href="#roblox-verify">ยืนยัน Roblox</a>
         <a class="btn" href="#rules">อ่านกฎ</a>
         <a class="btn" href="#tools">เครื่องมือ</a>
       </div>
@@ -137,19 +180,97 @@
     <section class="sec" id="rules">
       <div class="sec-tag">01 — กฎและหมวดหมู่</div>
       <h2>หัวข้อทั้งหมดในที่เดียว</h2>
-      <p class="sec-sub">กดค้นหาเพื่อกรองหัวข้อได้ทันที</p>
+      <p class="sec-sub">เลือกแท็บเพื่อกรองหมวด หรือกดดูรายละเอียดได้ทันที</p>
+      <div class="tabs" id="ruleTabs">
+        <button type="button" class="tab active" data-cat="all">ทั้งหมด</button>
+        <button type="button" class="tab" data-cat="core">กฎหลัก</button>
+        <button type="button" class="tab" data-cat="faction">หน่วยงาน</button>
+        <button type="button" class="tab" data-cat="event">กิจกรรม</button>
+      </div>
       <div class="grid-3" id="rulesGrid">
-        <article class="card" data-title="กฎทั่วไป">
-          <small style="color:#a7a7bc;">หมวดหลัก</small>
-          <h3>กฎทั่วไป</h3>
-          <p>กติกาการใช้งาน มารยาท และแนวทางพื้นฐาน</p>
-          <button type="button" class="link-sm" data-open="apply">เปิดดู ›</button>
+        <article class="card" data-cat="core" data-title="กฎทั่วไป">
+          <div>
+            <small style="color:#a7a7bc;">กฎหลัก</small>
+            <h3>กฎทั่วไป</h3>
+            <p>กติกาการใช้เสียง มารยาทในเมือง และข้อห้ามพื้นฐาน</p>
+          </div>
+          <div class="card-foot">
+            <button type="button" class="link-sm" data-rule="กฎทั่วไป — ห้าม RDM, VDM, Metagaming และต้องเคารพผู้เล่นอื่น">เปิดดู ›</button>
+            <button type="button" class="link-sm" data-copy="กฎทั่วไป HYPER TOWN">คัดลอก</button>
+          </div>
         </article>
-        <article class="card" data-title="กฎหน่วยงาน">
-          <small style="color:#a7a7bc;">หมวดย่อย</small>
-          <h3>กฎหน่วยงาน</h3>
-          <p>ขั้นตอนปฏิบัติงานและขอบเขตหน้าที่</p>
-          <button type="button" class="link-sm" data-open="apply">เปิดดู ›</button>
+        <article class="card" data-cat="faction" data-title="กฎหน่วยงาน">
+          <div>
+            <small style="color:#a7a7bc;">หน่วยงาน</small>
+            <h3>กฎหน่วยงาน</h3>
+            <p>ขั้นตอนปฏิบัติงาน การสื่อสารวิทยุ และขอบเขตอำนาจ</p>
+          </div>
+          <div class="card-foot">
+            <button type="button" class="link-sm" data-rule="กฎหน่วยงาน — ปฏิบัติตามคำสั่งหัวหน้าชุดและบันทึกเหตุการณ์ทุกครั้ง">เปิดดู ›</button>
+            <button type="button" class="link-sm" data-copy="กฎหน่วยงาน HYPER TOWN">คัดลอก</button>
+          </div>
         </article>
-        <article class="card" data-title="กฎกิจกรรม">
-          <small style="color:#a7a7bc;">อี
+        <article class="card" data-cat="event" data-title="กฎกิจกรรม">
+          <div>
+            <small style="color:#a7a7bc;">อีเวนต์</small>
+            <h3>กฎกิจกรรม</h3>
+            <p>กติกาการเข้าร่วม แข่งขัน และเงื่อนไขรับของรางวัล</p>
+          </div>
+          <div class="card-foot">
+            <button type="button" class="link-sm" data-rule="กฎกิจกรรม — ลงทะเบียนก่อนเริ่มเวลาและงดขัดขวางผู้จัดงาน">เปิดดู ›</button>
+            <button type="button" class="link-sm" data-copy="กฎกิจกรรม HYPER TOWN">คัดลอก</button>
+          </div>
+        </article>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>3</strong><span>หมวดกฎหลัก</span></div>
+        <div class="stat"><strong>3</strong><span>ขั้นตอนเริ่มต้น</span></div>
+        <div class="stat"><strong>3</strong><span>เครื่องมือพร้อมใช้</span></div>
+        <div class="stat"><strong id="savedCount">0</strong><span>ใบสมัครที่บันทึก</span></div>
+      </div>
+    </section>
+
+    <section class="sec" id="steps">
+      <div class="sec-tag">02 — เริ่มต้นใช้งาน</div>
+      <h2>ครบใน 3 ขั้นตอน</h2>
+      <div class="grid-3">
+        <div class="card"><div><strong>01</strong><h3>อ่านกฎและเตรียมตัว</h3><p>ตรวจสอบเงื่อนไขและเตรียมชื่อ Roblox / ชื่อ IC</p></div></div>
+        <div class="card"><div><strong>02</strong><h3>ยืนยันตัวตน</h3><p>กรอกชื่อผู้ใช้ Roblox ที่หัวข้อด้านล่าง</p></div></div>
+        <div class="card"><div><strong>03</strong><h3>ส่งใบสมัคร</h3><p>กรอกแบบฟอร์มและรอทีมงานตรวจสอบ</p></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="tools">
+      <div class="sec-tag">03 — เครื่องมือ</div>
+      <h2>ตัวช่วยใช้งานจริง</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div><h3>ตารางอ้างอิง</h3><p>คัดลอกข้อความแจ้งเตือนและคำสั่งพื้นฐาน</p></div>
+          <div class="card-foot"><button type="button" class="link-sm" data-copy="/me ตรวจสอบข้อมูลเรียบร้อย">คัดลอก /me ›</button></div>
+        </div>
+        <div class="card">
+          <div><h3>ตัวคำนวณค่าปรับ</h3><p>คำนวณยอดรวมเบื้องต้นก่อนออกใบสั่ง</p></div>
+          <div class="card-foot"><button type="button" class="link-sm" id="openCalc">เปิดเครื่องคิดเลข ›</button></div>
+        </div>
+        <div class="card">
+          <div><h3>ประกาศล่าสุด</h3><p>เปิดรับสมัครรอบใหม่และอัปเดตระบบเมือง</p></div>
+          <div class="card-foot"><button type="button" class="link-sm" data-open="apply">สมัครเลย ›</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="roblox-verify">
+      <div class="sec-tag">04 — ยืนยันตัวตน</div>
+      <h2>ตรวจสอบชื่อ Roblox เบื้องต้น</h2>
+      <div class="verify-box">
+        <div class="verify-row">
+          <input type="text" id="rbxInput" placeholder="กรอกชื่อ Roblox (เช่น Builderman)" />
+          <button type="button" class="btn primary" id="rbxCheckBtn">ตรวจสอบ</button>
+        </div>
+        <div class="verify-result" id="rbxResult">ยังไม่ได้ตรวจสอบชื่อผู้ใช้</div>
+      </div>
+    </section>
+
+    <section class="sec" id="submissions">
+      <div class="sec-tag">05 — รายการที่บันทึกไว้ในเครื่อง</div>
+      <div style="display:flex;justify-content:space-between;align
