@@ -63,6 +63,14 @@
     </div>
   </header>
 
+  <!-- กล่องแจ้งเตือนเมื่อมีข้อผิดพลาดในสคริปต์ -->
+  <div id="debugBanner" class="hidden relative z-30 max-w-6xl mx-auto px-4 pt-4">
+    <div class="p-3 rounded-xl bg-red-950/90 border border-red-500 text-xs text-red-200 flex items-center justify-between gap-3">
+      <span id="debugBannerText"></span>
+      <button type="button" onclick="document.getElementById('debugBanner').classList.add('hidden')" class="text-red-300 hover:text-white">ปิด</button>
+    </div>
+  </div>
+
   <!-- เนื้อหาหลัก -->
   <main id="home" class="relative z-10 max-w-6xl mx-auto px-4 py-8 md:py-12">
     <section class="hud-box rounded-2xl p-6 md:p-10 mb-8">
@@ -80,30 +88,4 @@
         </div>
 
         <div class="flex flex-wrap gap-3">
-          <button type="button" onclick="openModal('whitelistModal')" class="px-5 py-3 rounded-xl bg-red-600 hover:bg-red-700 font-semibold text-sm">
-            Get Whitelisted
-          </button>
-          <a href="https://discord.gg/jUPJrWqx3" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl border border-red-500/60 hover:bg-red-600/20 font-semibold text-sm flex items-center gap-2">
-            <i class="fa-brands fa-discord"></i> Join Discord
-          </a>
-        </div>
-      </div>
-
-      <!-- การ์ดสถิติ 4 ช่อง -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
-        <div class="p-4 rounded-xl bg-black/60 border border-red-500/25">
-          <div class="text-xs text-gray-400">Online Players</div>
-          <div class="font-hud text-2xl font-bold text-white mt-1">0</div>
-          <div class="text-[11px] text-gray-400">0 / 500 Slots</div>
-        </div>
-        <div class="p-4 rounded-xl bg-black/60 border border-red-500/25">
-          <div class="text-xs text-gray-400">Rules & Store</div>
-          <div class="font-hud text-lg font-bold text-red-400 mt-1">HYPER TOWN</div>
-          <div class="text-[11px] text-gray-400">City Guidelines</div>
-        </div>
-        <a href="https://discord.gg/jUPJrWqx3" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-black/60 border border-red-500/25 hover:border-red-500 transition">
-          <div class="text-xs text-gray-400">Discord Members</div>
-          <div class="font-hud text-2xl font-bold text-white mt-1">28.4K+</div>
-          <div class="text-[11px] text-red-400">discord.gg/jUPJrWqx3</div>
-        </a>
-        <div class="p-4 rounded-
+          <button type="button" onclick="openModal('whitelistModal')" class="px
