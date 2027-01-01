@@ -23,7 +23,6 @@
       overflow-x: hidden;
       min-height: 100vh;
     }
-    /* Ambient grid + radial red glow */
     .bg-grid {
       background-image:
         radial-gradient(circle at 50% -10%, rgba(239, 68, 68, 0.30), transparent 55%),
@@ -32,7 +31,6 @@
         linear-gradient(90deg, rgba(255,90,90,0.035) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
     }
-    /* Mouse spotlight */
     #cursor-glow {
       position: fixed;
       width: 460px;
@@ -44,7 +42,6 @@
       z-index: 5;
       transition: width .2s, height .2s;
     }
-    /* Click ripple */
     .ripple {
       position: fixed;
       border-radius: 9999px;
@@ -59,19 +56,16 @@
       0% { width: 14px; height: 14px; opacity: .95; transform: translate(-50%,-50%) scale(.2); }
       100% { width: 240px; height: 240px; opacity: 0; transform: translate(-50%,-50%) scale(1); }
     }
-    /* Hero hollow outline text */
     .hero-outline {
       color: transparent;
       -webkit-text-stroke: 2px rgba(255,255,255,0.92);
       text-shadow: 0 0 34px rgba(239,68,68,0.45);
     }
-    /* Floating mascot */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-7px); }
     }
     .float-mascot { animation: floatSlow 3.6s ease-in-out infinite; }
-    /* Glass card */
     .glass {
       background: rgba(255,255,255,0.03);
       border: 1px solid rgba(248,113,113,0.20);
@@ -83,7 +77,6 @@
       background: rgba(220,38,38,0.10);
       box-shadow: 0 12px 36px -12px rgba(220,38,38,0.40);
     }
-    /* ID Card holographic sheen */
     .id-card {
       background: linear-gradient(135deg, rgba(220,38,38,0.34), rgba(20,7,10,0.94) 45%, rgba(251,113,133,0.24));
       border: 1px solid rgba(254,202,202,0.26);
@@ -217,6 +210,8 @@
   <div id="toast-wrap" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
 
   <script>
+    const STORAGE_KEY = 'hyper_town_my_whitelist_v1';
+
     const DATA = {
       heroPhrases: ['มิตรภาพอบอุ่น', 'กติกาชัดเจน ยุติธรรม', 'เสียงสมจริง 3D Voice'],
       rules: {
@@ -318,6 +313,69 @@
     let shopCat = 'ทั้งหมด';
     let shopRarity = 'ทั้งหมด';
     let shopQuery = '';
+
+    function formatThaiDate(d) {
+      return new Intl.DateTimeFormat('th-TH-u-ca-buddhist', {
+        day: 'numeric', month: 'short', year: 'numeric'
+      }).format(d);
+    }
+
+    function loadMyWhitelist() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch {
+        return null;
+      }
+    }
+
+    function saveMyWhitelist(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function clearMyWhitelist() {
+      localStorage.removeItem(STORAGE_KEY);
+      toast('ลบข้อมูล Whitelist ของเครื่องนี้แล้ว');
+      navigate('/apply');
+    }
+
+    function submitWhitelistForm(e) {
+      e.preventDefault();
+      const form = e.target;
+      const icName = form.icName.value.trim();
+      const age = String(form.age.value || '').trim();
+      const robloxRaw = form.robloxUser.value.trim().replace(/^@+/, '');
+      const discordUser = form.discordUser.value.trim();
+      const avatar = form.avatar.value || '🟥';
+
+      if (!icName || !robloxRaw) {
+        toast('กรุณากรอกชื่อ IC และ Roblox Username');
+        return;
+      }
+
+      const existing = loadMyWhitelist();
+      const now = new Date();
+      const exp = new Date(now.getFullYear() + 1, now.getMonth() + 4, now.getDate());
+      const citizenId = existing?.citizenId || ('HPT-' + Math.floor(100000 + Math.random() * 900000));
+
+      const record = {
+        citizenId,
+        icName,
+        age: age || '-',
+        robloxUser: '@' + robloxRaw,
+        discordUser: discordUser || '-',
+        avatar,
+        status: 'บันทึกในเครื่องแล้ว (รอตรวจ)',
+        issuedAt: existing?.issuedAt || formatThaiDate(now),
+        expiresAt: existing?.expiresAt || formatThaiDate(exp),
+        updatedAt: formatThaiDate(now)
+      };
+
+      saveMyWhitelist(record);
+      toast('บันทึกบัตรพลเมืองของ ' + icName + ' เรียบร้อย');
+      navigate('/apply');
+    }
 
     function toast(msg) {
       const wrap = document.getElementById('toast-wrap');
@@ -583,60 +641,114 @@
     }
 
     function viewApply() {
+      const my = loadMyWhitelist();
+      const hasSaved = Boolean(my);
+      const card = my || {
+        citizenId: 'ยังไม่ระบุ',
+        icName: 'กรอกชื่อ IC ของคุณ',
+        age: '-',
+        robloxUser: '@username',
+        discordUser: '-',
+        avatar: '🟥',
+        status: 'ยังไม่บันทึก',
+        issuedAt: '-',
+        expiresAt: '-'
+      };
+
       return `
         <div class="max-w-3xl mx-auto">
-          <div class="flex items-center justify-between mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div>
-              <div class="text-xs font-bold tracking-widest text-red-300 uppercase">WHITELIST · VERIFY</div>
+              <div class="text-xs font-bold tracking-widest text-red-300 uppercase">WHITELIST · PERSONAL STORAGE</div>
               <h1 class="text-3xl font-black text-white">สมัคร Whitelist</h1>
             </div>
-            <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs">● Discord Verified</span>
+            <span class="px-3 py-1 rounded-full ${hasSaved ? 'bg-emerald-500/15 border-emerald-400/30 text-emerald-300' : 'bg-amber-500/15 border-amber-400/30 text-amber-200'} border text-xs">
+              ${hasSaved ? '● บันทึกเฉพาะเครื่องนี้แล้ว' : '○ ยังไม่ได้กรอกข้อมูล'}
+            </span>
           </div>
 
-          <div id="cf-box" class="glass rounded-2xl p-5 mb-6 flex items-center justify-between gap-4">
-            <div>
-              <div class="font-bold text-sm text-white">hyper.town · ตรวจสอบความปลอดภัย</div>
-              <div class="text-xs text-gray-400">จำลองสถานะ Cloudflare Turnstile สำเร็จแล้ว</div>
+          <form onsubmit="submitWhitelistForm(event)" class="glass rounded-2xl p-6 mb-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-bold text-lg text-white">กรอกข้อมูลของฉัน (ไม่ยุ่งกับคนอื่น)</h2>
+              <span class="text-xs text-gray-400">เก็บแยกในเบราว์เซอร์ของแต่ละคน (localStorage)</span>
             </div>
-            <button onclick="toast('ตรวจสอบความปลอดภัยเรียบร้อย')" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-semibold">✓ Verified</button>
-          </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <label class="block">
+                <span class="text-xs text-gray-300 block mb-1">ชื่อ IC *</span>
+                <input name="icName" required value="${hasSaved ? escapeAttr(my.icName) : ''}" placeholder="เช่น Somchai Rakthai" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-white outline-none focus:border-red-400" />
+              </label>
+              <label class="block">
+                <span class="text-xs text-gray-300 block mb-1">อายุ</span>
+                <input name="age" type="number" min="10" max="99" value="${hasSaved && my.age !== '-' ? escapeAttr(my.age) : ''}" placeholder="เช่น 18" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-white outline-none focus:border-red-400" />
+              </label>
+              <label class="block">
+                <span class="text-xs text-gray-300 block mb-1">Roblox Username *</span>
+                <input name="robloxUser" required value="${hasSaved ? escapeAttr(my.robloxUser.replace(/^@/, '')) : ''}" placeholder="เช่น my_roblox_id" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-white outline-none focus:border-red-400" />
+              </label>
+              <label class="block">
+                <span class="text-xs text-gray-300 block mb-1">Discord Username</span>
+                <input name="discordUser" value="${hasSaved && my.discordUser !== '-' ? escapeAttr(my.discordUser) : ''}" placeholder="เช่น user#0000 หรือ @name" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-white outline-none focus:border-red-400" />
+              </label>
+              <label class="block sm:col-span-2">
+                <span class="text-xs text-gray-300 block mb-1">สัญลักษณ์อวาตาร์</span>
+                <select name="avatar" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-white outline-none focus:border-red-400">
+                  ${['🟥','🦄','🔥','🦊','⚡','👑'].map(em => `<option value="${em}" ${card.avatar===em?'selected':''}>${em} อวาตาร์ ${em}</option>`).join('')}
+                </select>
+              </label>
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-sm font-bold text-white transition">บันทึกบัตรพลเมืองของฉัน</button>
+              ${hasSaved ? `<button type="button" onclick="clearMyWhitelist()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-gray-300">ล้างข้อมูลของฉัน</button>` : ''}
+            </div>
+          </form>
 
           <div id="tilt-card" onmousemove="tiltCard(event)" onmouseleave="resetCard()" class="id-card rounded-3xl p-6 sm:p-7 shadow-2xl mb-6">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/15">
               <div>
                 <div class="text-[11px] tracking-widest text-red-200 uppercase">บัตรประจำตัวพลเมือง · HYPER TOWN CITIZEN IDENTIFICATION CARD</div>
-                <div class="text-2xl font-black tracking-wider text-white mt-0.5">HPT-212817</div>
+                <div class="text-2xl font-black tracking-wider text-white mt-0.5">${escapeHtml(card.citizenId)}</div>
               </div>
-              <span class="px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 text-xs font-bold">✓ VERIFIED</span>
+              <span class="px-3 py-1 rounded-full ${hasSaved ? 'bg-emerald-400/20 border-emerald-300/40 text-emerald-200' : 'bg-white/10 border-white/20 text-gray-300'} border text-xs font-bold">
+                ${hasSaved ? '✓ SAVED LOCAL' : 'DRAFT'}
+              </span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-5 items-center">
               <div class="sm:col-span-2 grid grid-cols-2 gap-3 text-sm">
-                <div><div class="text-[11px] text-gray-300/70">ชื่อ IC</div><div class="font-bold text-lg text-white">Hy Per</div></div>
-                <div><div class="text-[11px] text-gray-300/70">อายุ</div><div class="font-bold text-white">18 ปี</div></div>
-                <div><div class="text-[11px] text-gray-300/70">Roblox Username</div><div class="font-semibold text-red-200">@KCVOU1_1</div></div>
-                <div><div class="text-[11px] text-gray-300/70">สถานะ</div><div class="font-semibold text-emerald-300">ผ่าน Whitelist แล้ว</div></div>
-                <div><div class="text-[11px] text-gray-300/70">วันออกบัตร</div><div class="text-xs text-gray-200">26 ส.ค. 2569</div></div>
-                <div><div class="text-[11px] text-gray-300/70">วันหมดอายุ</div><div class="text-xs text-gray-200">26 ธ.ค. 2570</div></div>
+                <div><div class="text-[11px] text-gray-300/70">ชื่อ IC</div><div class="font-bold text-lg text-white">${escapeHtml(card.icName)}</div></div>
+                <div><div class="text-[11px] text-gray-300/70">อายุ</div><div class="font-bold text-white">${escapeHtml(card.age)}${card.age !== '-' ? ' ปี' : ''}</div></div>
+                <div><div class="text-[11px] text-gray-300/70">Roblox Username</div><div class="font-semibold text-red-200">${escapeHtml(card.robloxUser)}</div></div>
+                <div><div class="text-[11px] text-gray-300/70">Discord</div><div class="font-semibold text-gray-200">${escapeHtml(card.discordUser)}</div></div>
+                <div><div class="text-[11px] text-gray-300/70">วันออกบัตร</div><div class="text-xs text-gray-200">${escapeHtml(card.issuedAt)}</div></div>
+                <div><div class="text-[11px] text-gray-300/70">วันหมดอายุ</div><div class="text-xs text-gray-200">${escapeHtml(card.expiresAt)}</div></div>
               </div>
               <div class="flex flex-col items-center justify-center rounded-2xl bg-black/40 border border-white/15 p-4">
-                <div class="text-5xl mb-2">🟥</div>
-                <div class="text-xs font-bold text-white">ROBLOX AVATAR</div>
-                <div class="text-[11px] text-red-200">@KCVOU1_1</div>
+                <div class="text-5xl mb-2">${escapeHtml(card.avatar)}</div>
+                <div class="text-xs font-bold text-white">MY CITIZEN</div>
+                <div class="text-[11px] text-red-200">${escapeHtml(card.robloxUser)}</div>
               </div>
             </div>
           </div>
 
           <div class="glass rounded-2xl p-6 space-y-4">
-            <h2 class="font-bold text-lg text-white">บัตรพลเมืองของคุณ</h2>
-            <p class="text-sm text-gray-300">✓ WhiteList ในกลุ่ม Roblox <span class="text-red-300">@KCVOU1_1</span> — ถ้ายังไม่ได้ยศ ให้กดรับ Whitelist อีกครั้ง</p>
+            <h2 class="font-bold text-lg text-white">สถานะการขอ Whitelist ของคุณ</h2>
+            <p class="text-sm text-gray-300">${hasSaved ? `บันทึกข้อมูล ${escapeHtml(my.icName)} (${escapeHtml(my.robloxUser)}) ไว้ในเครื่องนี้แล้ว — หากต้องการส่งเข้าเซิร์ฟเวอร์จริงต้องต่อ API/Webhook ของแอดมิน` : 'กรอกฟอร์มด้านบนเพื่อสร้างบัตรพลเมืองของคุณเอง'}</p>
             <div class="flex flex-wrap gap-3">
-              <button onclick="toast('ซิงก์ Whitelist สำเร็จ (ตัวอย่าง)')" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-sm font-semibold">↻ รับ Whitelist อีกครั้ง</button>
+              <button onclick="copyText('${escapeHtml(card.citizenId)} | ${escapeHtml(card.icName)} | ${escapeHtml(card.robloxUser)}')" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-sm font-semibold">คัดลอกข้อมูลของฉัน</button>
               <button onclick="navigate('/guide')" class="px-5 py-2.5 rounded-xl glass text-sm">วิธีเข้าเล่นเมือง →</button>
               <button onclick="navigate('/rules/hyper')" class="px-5 py-2.5 rounded-xl glass text-sm">อ่านกฎเมือง</button>
             </div>
           </div>
         </div>
       `;
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+    function escapeAttr(s) {
+      return escapeHtml(s);
     }
 
     function viewShop() {
@@ -653,7 +765,7 @@
           <h1 class="text-3xl font-black text-white">ร้านค้า</h1>
         </div>
         <div class="glass rounded-2xl p-4 mb-6 flex flex-wrap gap-3 items-center justify-between">
-          <input value="${shopQuery}" oninput="shopQuery=this.value;navigate('/shop')" placeholder="ค้นหาสินค้า..." class="px-3.5 py-2 rounded-xl bg-black/40 border border-white/15 text-sm text-white outline-none w-full sm:w-64" />
+          <input value="${escapeAttr(shopQuery)}" oninput="shopQuery=this.value;navigate('/shop')" placeholder="ค้นหาสินค้า..." class="px-3.5 py-2 rounded-xl bg-black/40 border border-white/15 text-sm text-white outline-none w-full sm:w-64" />
           <div class="flex flex-wrap gap-1.5">
             ${cats.map(c => `<button onclick="shopCat='${c}';navigate('/shop')" class="px-3 py-1.5 rounded-full text-xs ${shopCat===c?'bg-red-600 text-white':'bg-white/5 text-gray-300'}">${c}</button>`).join('')}
           </div>
