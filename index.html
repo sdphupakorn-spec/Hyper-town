@@ -339,6 +339,16 @@
 
   <script>
     const STORAGE_KEY = 'hypertown_apps_v1';
+    const DEFAULT_AVATAR =
+      'data:image/svg+xml;utf8,' +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+          <rect width="128" height="128" rx="64" fill="#241c38"/>
+          <circle cx="64" cy="48" r="22" fill="#c4b5fd"/>
+          <path d="M24 112c6-22 24-34 40-34s34 12 40 34" fill="#7c3aed"/>
+        </svg>`
+      );
+
     const toast = document.getElementById('toast');
     function showToast(msg) {
       toast.textContent = msg;
@@ -449,6 +459,7 @@
     const rbxDisplay = document.getElementById('rbxDisplay');
     const rbxMeta = document.getElementById('rbxMeta');
     let lastRbxText = '';
+    rbxAvatar.src = DEFAULT_AVATAR;
 
     document.getElementById('rbxCheckBtn').addEventListener('click', async () => {
       const name = document.getElementById('rbxInput').value.trim();
@@ -472,22 +483,23 @@
           out.textContent = `ไม่พบบัญชี Roblox ชื่อ "${name}"`;
           return;
         }
-        const thumbRes = await fetch(`https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${user.id}&size=150x150&format=Png&isCircular=false`);
+        const thumbRes = await fetch(
+          `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${user.id}&size=150x150&format=Png&isCircular=false`
+        );
         const thumbData = await thumbRes.json();
-        const imgUrl = thumbData?.data?.[0]?.imageUrl || '';
-        if (imgUrl) rbxAvatar.src = imgUrl; else rbxAvatar.removeAttribute('src');
+        rbxAvatar.src = thumbData?.data?.[0]?.imageUrl || DEFAULT_AVATAR;
         rbxDisplay.textContent = user.displayName || user.name;
         rbxMeta.textContent = `@${user.name} • ID: ${user.id}`;
         lastRbxText = `${user.name} (${user.id})`;
         rbxCard.style.display = 'flex';
         out.textContent = 'ดึงข้อมูลโปรไฟล์ Roblox สำเร็จ';
       } catch (_) {
-        rbxAvatar.removeAttribute('src');
+        rbxAvatar.src = DEFAULT_AVATAR;
         rbxDisplay.textContent = name;
-        rbxMeta.textContent = `@${name} • โหมดสำรอง (เบราว์เซอร์บล็อกการเรียก API ตรง)`;
+        rbxMeta.textContent = `@${name} • โหมดสำรอง (GitHub Pages เรียก API ตรงไม่ได้)`;
         lastRbxText = name;
         rbxCard.style.display = 'flex';
-        out.textContent = 'ยืนยันรูปแบบชื่อแล้ว (หากต้องการรูปจริงให้ใช้ proxy หรือ backend)';
+        out.textContent = 'ยืนยันรูปแบบชื่อแล้ว (ใช้รูปสำรองแทน)';
       }
     });
 
